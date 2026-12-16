@@ -1,0 +1,8 @@
+{
+  "name": "Path Library",
+  "description": "Aplikasi perpustakaan digital modern, responsif, dan terintegrasi untuk manajemen koleksi, katalog buku, peminjaman, reservasi, notifikasi, serta pelaporan perpustakaan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
