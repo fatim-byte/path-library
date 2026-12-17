@@ -82,12 +82,12 @@ export function getTransactionLabel(status: TransactionStatus): {
     case 'borrowed':
       return {
         label: 'Sedang Dipinjam',
-        toneClass: 'text-[#5B3E6D]',
+        toneClass: 'text-[var(--color-primary-text)]',
       };
     case 'returned':
       return {
         label: 'Sudah Dikembalikan',
-        toneClass: 'text-[#2C5E3B]',
+        toneClass: 'text-[#215E38]',
       };
     case 'overdue':
       return {
@@ -97,7 +97,7 @@ export function getTransactionLabel(status: TransactionStatus): {
     case 'rejected':
       return {
         label: 'Ditolak',
-        toneClass: 'text-[#61536E]',
+        toneClass: 'text-[var(--color-ink-muted)]',
       };
   }
 }
@@ -110,10 +110,10 @@ export function getReservationLabel(status: ReservationStatus): {
     case 'waiting':
       return { label: 'Dalam Antrean', toneClass: 'text-[#8C5319]' };
     case 'ready':
-      return { label: 'Siap Dipinjam', toneClass: 'text-[#2C5E3B]' };
+      return { label: 'Siap Dipinjam', toneClass: 'text-[#215E38]' };
     case 'fulfilled':
-      return { label: 'Terpenuhi', toneClass: 'text-[#61536E]' };
+      return { label: 'Terpenuhi', toneClass: 'text-[var(--color-ink-muted)]' };
     case 'cancelled':
-      return { label: 'Dibatalkan', toneClass: 'text-[#61536E]' };
+      return { label: 'Dibatalkan', toneClass: 'text-[var(--color-ink-muted)]' };
   }
 }

@@ -240,16 +240,16 @@ export function buildReportData(
 
 export function downloadReportPdf(report: ReportTableData): void {
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-  doc.setFillColor(91, 62, 109);
+  doc.setFillColor(242, 97, 156);
   doc.rect(0, 0, doc.internal.pageSize.getWidth(), 64, 'F');
 
-  doc.setTextColor(250, 248, 252);
+  doc.setTextColor(59, 31, 74);
   doc.setFontSize(16);
   doc.text('PATH LIBRARY — LAPORAN PERPUSTAKAAN', 40, 30);
   doc.setFontSize(10);
   doc.text(`${report.title} (${report.subtitle})`, 40, 48);
 
-  doc.setTextColor(31, 23, 38);
+  doc.setTextColor(59, 31, 74);
   doc.setFontSize(9);
   const summaryLine = report.summaryMetrics.map((m) => `${m.label}: ${m.value}`).join('   |   ');
   doc.text(
@@ -265,15 +265,15 @@ export function downloadReportPdf(report: ReportTableData): void {
     styles: {
       fontSize: 8.5,
       cellPadding: 6,
-      textColor: [31, 23, 38],
+      textColor: [59, 31, 74],
     },
     headStyles: {
-      fillColor: [91, 62, 109],
-      textColor: [250, 248, 252],
+      fillColor: [147, 171, 217],
+      textColor: [59, 31, 74],
       fontStyle: 'bold',
     },
     alternateRowStyles: {
-      fillColor: [239, 233, 244],
+      fillColor: [244, 226, 252],
     },
   });
 

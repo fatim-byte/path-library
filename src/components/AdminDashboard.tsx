@@ -49,13 +49,7 @@ import type {
   UserRole,
 } from '../types';
 
-type AdminTab =
-  | 'overview'
-  | 'books'
-  | 'transactions'
-  | 'members'
-  | 'reports'
-  | 'settings';
+type AdminTab = 'overview' | 'books' | 'transactions' | 'members' | 'reports' | 'settings';
 
 interface AdminDashboardProps {
   user: User;
@@ -100,14 +94,16 @@ export function AdminDashboard({
     collectionType: 'Cetak' as CollectionType,
     description: '',
     coverUrl: '',
-    coverTheme: '#5B3E6D',
+    coverTheme: '#E7BEF8',
     totalCopies: 3,
     status: 'Tersedia' as BookStatus,
   });
   const [deletingBookId, setDeletingBookId] = useState<string | null>(null);
 
   // Transactions management state
-  const [trxSubTab, setTrxSubTab] = useState<'all' | 'pending' | 'active' | 'overdue' | 'returned' | 'reservations'>('all');
+  const [trxSubTab, setTrxSubTab] = useState<
+    'all' | 'pending' | 'active' | 'overdue' | 'returned' | 'reservations'
+  >('all');
   const [rejectingTrxId, setRejectingTrxId] = useState<string | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
 
@@ -253,7 +249,7 @@ export function AdminDashboard({
       collectionType: 'Cetak',
       description: '',
       coverUrl: '',
-      coverTheme: '#5B3E6D',
+      coverTheme: '#E7BEF8',
       totalCopies: 3,
       status: 'Tersedia',
     });
@@ -272,7 +268,7 @@ export function AdminDashboard({
       collectionType: b.collectionType,
       description: b.description,
       coverUrl: b.coverUrl,
-      coverTheme: b.coverTheme || '#5B3E6D',
+      coverTheme: b.coverTheme || '#E7BEF8',
       totalCopies: b.totalCopies,
       status: b.status,
     });
@@ -441,15 +437,17 @@ export function AdminDashboard({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Admin Sidebar */}
-        <aside className="lg:col-span-3 xl:col-span-2 rounded-2xl border border-[#E1D7EA] bg-[#EFE9F4]/65 p-4 space-y-5 lg:sticky lg:top-24">
-          <div className="flex items-center gap-3 pb-4 border-b border-[#E1D7EA]">
-            <div className="w-10 h-10 rounded-full bg-[#5B3E6D] text-[#FAF8FC] flex items-center justify-center font-semibold text-xs shrink-0">
+        {/* Admin Sidebar — Soft Lilac */}
+        <aside className="lg:col-span-3 xl:col-span-2 rounded-2xl border border-[var(--color-border-main)] bg-[var(--color-lilac)]/45 p-4 space-y-5 lg:sticky lg:top-24">
+          <div className="flex items-center gap-3 pb-4 border-b border-[var(--color-border-main)]/60">
+            <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] text-[var(--color-primary-ink)] flex items-center justify-center font-bold text-xs shrink-0">
               {user.avatarInitials}
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-sm text-[#1F1726] truncate">{user.fullName}</p>
-              <p className="text-[11px] font-mono text-[#5B3E6D] truncate">
+              <p className="font-semibold text-sm text-[var(--color-ink)] truncate">
+                {user.fullName}
+              </p>
+              <p className="text-[11px] font-mono text-[var(--color-primary-text)] truncate">
                 Administrator · {user.memberCode}
               </p>
             </div>
@@ -466,8 +464,8 @@ export function AdminDashboard({
                   onClick={() => setTab(item.id)}
                   className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#5B3E6D] text-[#FAF8FC]'
-                      : 'text-[#3B2F47] hover:bg-[#E1D7EA]/60'
+                      ? 'bg-[var(--color-primary)] text-[var(--color-primary-ink)] font-semibold'
+                      : 'text-[var(--color-ink)] hover:bg-[var(--color-lilac)]/70'
                   }`}
                 >
                   <span className="inline-flex items-center gap-2">
@@ -476,8 +474,12 @@ export function AdminDashboard({
                   </span>
                   {item.count !== undefined && item.count > 0 && (
                     <span
-                      className={`text-xs font-mono tabular-nums ${
-                        active ? 'text-[#EFE9F4]' : 'text-[#5B3E6D]'
+                      className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold tabular-nums ${
+                        item.id === 'transactions'
+                          ? 'bg-[var(--color-lemon)] text-[var(--color-ink)]'
+                          : active
+                            ? 'bg-white/60 text-[var(--color-ink)]'
+                            : 'bg-[var(--color-lilac)] text-[var(--color-ink)]'
                       }`}
                     >
                       {item.count}
@@ -488,11 +490,11 @@ export function AdminDashboard({
             })}
           </nav>
 
-          <div className="pt-4 border-t border-[#E1D7EA]">
+          <div className="pt-4 border-t border-[var(--color-border-main)]/60">
             <button
               type="button"
               onClick={onLogout}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium text-[#8F1D1D] hover:bg-[#FDF2F2] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[#8F1D1D] hover:bg-[#FDF2F2] transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Keluar Konsol
@@ -506,7 +508,7 @@ export function AdminDashboard({
             <div
               className={`rounded-xl border p-3.5 text-sm flex items-center justify-between gap-3 ${
                 feedback.type === 'ok'
-                  ? 'bg-[#EEF6F0] border-[#2C5E3B]/25 text-[#2C5E3B]'
+                  ? 'bg-[#EEF6F0] border-[#215E38]/25 text-[#215E38]'
                   : 'bg-[#FDF2F2] border-[#A62828]/25 text-[#8F1D1D]'
               }`}
             >
@@ -534,8 +536,10 @@ export function AdminDashboard({
             <div className="space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-[#5B3E6D] mb-1">Konsol Administrator</p>
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1F1726]">
+                  <p className="text-xs font-semibold text-[var(--color-primary-text)] mb-1">
+                    Konsol Administrator
+                  </p>
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--color-ink)]">
                     Ringkasan Aktivitas Perpustakaan
                   </h1>
                 </div>
@@ -543,7 +547,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={openAddBook}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] whitespace-nowrap cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     Tambah Buku
@@ -551,7 +555,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => setTab('reports')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#CFC2DC] bg-white hover:bg-[#EFE9F4] text-xs font-semibold text-[#1F1726] whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)] hover:bg-[var(--color-blueberry-hover)] text-xs font-semibold text-[var(--color-ink)] whitespace-nowrap cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Unduh Laporan
@@ -561,71 +565,77 @@ export function AdminDashboard({
 
               {/* 7-Metric Real-Time KPI Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3.5 tabular-nums">
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Koleksi Judul</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#1F1726]">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Koleksi Judul</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     {kpis.totalTitles}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">{kpis.totalCopies} eksemplar</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">
+                    {kpis.totalCopies} eksemplar
+                  </p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Anggota</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#1F1726]">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Anggota</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     {kpis.registeredMembers}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Terdaftar</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">Terdaftar</p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Sedang Dipinjam</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#5B3E6D]">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Sedang Dipinjam</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-primary-text)]">
                     {kpis.activeLoans}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Sirkulasi aktif</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">
+                    Sirkulasi aktif
+                  </p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Pengembalian</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#2C5E3B]">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Pengembalian</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#215E38]">
                     {kpis.returnedTotal}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Selesai</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">Selesai</p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Permintaan Baru</p>
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Permintaan Baru</p>
                   <p className="mt-1 font-editorial text-2xl font-semibold text-[#8C5319]">
                     {kpis.pendingRequests}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Menunggu ACC</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">Menunggu ACC</p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Reservasi</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#9B7BB5]">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Reservasi</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     {kpis.activeReservations}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Antrean buku</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">Antrean buku</p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Terlambat</p>
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Terlambat</p>
                   <p
                     className={`mt-1 font-editorial text-2xl font-semibold ${
-                      kpis.overdueLoans > 0 ? 'text-[#A62828]' : 'text-[#1F1726]'
+                      kpis.overdueLoans > 0 ? 'text-[#A62828]' : 'text-[var(--color-ink)]'
                     }`}
                   >
                     {kpis.overdueLoans}
                   </p>
-                  <p className="text-[11px] text-[#61536E] mt-0.5">Perlu tindak lanjut</p>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5">
+                    Perlu tindak lanjut
+                  </p>
                 </div>
               </div>
 
               {/* Charts Row */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Bar Diagram: Popularitas per Kategori */}
-                <section className="lg:col-span-7 rounded-2xl border border-[#E1D7EA] bg-white p-6">
+                <section className="lg:col-span-7 rounded-2xl border border-[var(--color-border-main)] bg-white p-6">
                   <div className="flex items-center justify-between gap-2 mb-5">
                     <div>
-                      <h2 className="font-editorial text-lg font-semibold text-[#1F1726]">
+                      <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
                         Distribusi Peminjaman per Kategori
                       </h2>
-                      <p className="text-xs text-[#61536E]">
+                      <p className="text-xs text-[var(--color-ink-muted)]">
                         Akumulasi peminjaman historis berdasarkan kelompok subjek koleksi
                       </p>
                     </div>
@@ -636,14 +646,16 @@ export function AdminDashboard({
                       return (
                         <div key={item.category} className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-medium text-[#1F1726]">{item.category}</span>
-                            <span className="text-[#61536E] font-mono">
+                            <span className="font-medium text-[var(--color-ink)]">
+                              {item.category}
+                            </span>
+                            <span className="text-[var(--color-ink-muted)] font-mono">
                               {item.borrows} pinjaman · {item.titles} judul
                             </span>
                           </div>
-                          <div className="h-2.5 w-full rounded-full bg-[#EFE9F4] overflow-hidden">
+                          <div className="h-2.5 w-full rounded-full bg-[var(--color-lilac-soft)] overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-[#5B3E6D] transition-all duration-300"
+                              className="h-full rounded-full bg-[var(--color-primary)] transition-all duration-300"
                               style={{ width: `${Math.max(6, pct)}%` }}
                             />
                           </div>
@@ -654,30 +666,30 @@ export function AdminDashboard({
                 </section>
 
                 {/* Status Sirkulasi & Top Populer */}
-                <section className="lg:col-span-5 rounded-2xl border border-[#E1D7EA] bg-white p-6 flex flex-col justify-between gap-6">
+                <section className="lg:col-span-5 rounded-2xl border border-[var(--color-border-main)] bg-white p-6 flex flex-col justify-between gap-6">
                   <div>
-                    <h2 className="font-editorial text-lg font-semibold text-[#1F1726] mb-1">
+                    <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)] mb-1">
                       Buku Paling Populer
                     </h2>
-                    <p className="text-xs text-[#61536E] mb-4">
+                    <p className="text-xs text-[var(--color-ink-muted)] mb-4">
                       Peringkat teratas berdasarkan jumlah sirkulasi peminjaman
                     </p>
-                    <div className="divide-y divide-[#E1D7EA] tabular-nums">
+                    <div className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                       {topPopularBooks.map((b, idx) => (
                         <div key={b.id} className="py-2.5 flex items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="font-mono text-xs font-semibold text-[#5B3E6D] w-5">
+                            <span className="font-mono text-xs font-semibold text-[var(--color-primary-text)] w-5">
                               0{idx + 1}.
                             </span>
                             <button
                               type="button"
                               onClick={() => onSelectBook(b.id)}
-                              className="text-xs font-medium text-[#1F1726] hover:text-[#5B3E6D] truncate text-left cursor-pointer"
+                              className="text-xs font-medium text-[var(--color-ink)] hover:text-[var(--color-primary-text)] truncate text-left cursor-pointer"
                             >
                               {b.title}
                             </button>
                           </div>
-                          <span className="text-xs font-mono text-[#61536E] shrink-0">
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--color-lemon)] text-xs font-mono font-semibold text-[var(--color-ink)] shrink-0">
                             {b.borrowCount}x
                           </span>
                         </div>
@@ -685,10 +697,10 @@ export function AdminDashboard({
                     </div>
                   </div>
 
-                  {/* Mini SVG Status Summary */}
-                  <div className="pt-4 border-t border-[#E1D7EA] flex items-center justify-between text-xs tabular-nums">
-                    <span className="text-[#61536E]">Rasio Pengembalian Selesai</span>
-                    <span className="font-mono font-semibold text-[#5B3E6D]">
+                  {/* Mini Summary */}
+                  <div className="pt-4 border-t border-[var(--color-border-soft)] flex items-center justify-between text-xs tabular-nums">
+                    <span className="text-[var(--color-ink-muted)]">Rasio Pengembalian Selesai</span>
+                    <span className="font-mono font-semibold text-[var(--color-primary-text)]">
                       {transactions.length > 0
                         ? `${Math.round((kpis.returnedTotal / transactions.length) * 100)}%`
                         : '0%'}
@@ -698,20 +710,20 @@ export function AdminDashboard({
               </div>
 
               {/* Recent Transactions & Quick Actions */}
-              <section className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[#E1D7EA]">
+              <section className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--color-border-main)] bg-[var(--color-lilac)]/25">
                   <div>
-                    <h2 className="font-editorial text-lg font-semibold text-[#1F1726]">
+                    <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
                       Antrean Persetujuan & Aktivitas Terbaru
                     </h2>
-                    <p className="text-xs text-[#61536E]">
+                    <p className="text-xs text-[var(--color-ink-muted)]">
                       Setujui pengajuan peminjaman atau catat pengembalian langsung dari sini.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setTab('transactions')}
-                    className="text-xs font-semibold text-[#5B3E6D] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
                   >
                     Buka semua transaksi
                   </button>
@@ -719,7 +731,7 @@ export function AdminDashboard({
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                    <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                       <tr>
                         <th className="py-3 px-5 font-semibold">Anggota</th>
                         <th className="py-3 px-5 font-semibold">Koleksi Buku</th>
@@ -728,25 +740,25 @@ export function AdminDashboard({
                         <th className="py-3 px-5 font-semibold text-right">Tindakan</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                    <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                       {transactions.slice(0, 7).map((trx) => {
                         const member = userMap.get(trx.userId);
                         const book = bookMap.get(trx.bookId);
                         const st = getTransactionLabel(trx.status);
                         return (
-                          <tr key={trx.id} className="hover:bg-[#FAF8FC]">
+                          <tr key={trx.id} className="hover:bg-[var(--color-page)]">
                             <td className="py-3 px-5">
-                              <p className="font-medium text-[#1F1726] text-xs">
+                              <p className="font-medium text-[var(--color-ink)] text-xs">
                                 {member?.fullName || trx.userId}
                               </p>
-                              <p className="text-[11px] font-mono text-[#61536E]">
+                              <p className="text-[11px] font-mono text-[var(--color-ink-muted)]">
                                 {member?.memberCode}
                               </p>
                             </td>
-                            <td className="py-3 px-5 text-xs text-[#1F1726] max-w-xs truncate">
+                            <td className="py-3 px-5 text-xs text-[var(--color-ink)] max-w-xs truncate">
                               {book?.title || trx.bookId}
                             </td>
-                            <td className="py-3 px-5 text-xs text-[#61536E] whitespace-nowrap">
+                            <td className="py-3 px-5 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                               {formatDateId(trx.dueDate || trx.requestDate)}
                             </td>
                             <td className="py-3 px-5 text-xs whitespace-nowrap">
@@ -758,7 +770,7 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => handleApprove(trx.id)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#5B3E6D] text-[#FAF8FC] text-xs font-medium cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--color-primary)] text-[var(--color-primary-ink)] text-xs font-semibold cursor-pointer"
                                   >
                                     <Check className="w-3.5 h-3.5" />
                                     Setujui
@@ -766,7 +778,7 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => setRejectingTrxId(trx.id)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#CFC2DC] text-[#61536E] hover:text-[#8F1D1D] text-xs font-medium cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 text-[var(--color-ink)] hover:text-[#8F1D1D] text-xs font-medium cursor-pointer"
                                   >
                                     Tolak
                                   </button>
@@ -776,7 +788,7 @@ export function AdminDashboard({
                                 <button
                                   type="button"
                                   onClick={() => handleReturn(trx.id)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#2C5E3B]/35 bg-[#EEF6F0] text-[#2C5E3B] text-xs font-medium cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#215E38]/35 bg-[#EEF6F0] text-[#215E38] text-xs font-medium cursor-pointer"
                                 >
                                   <RotateCcw className="w-3.5 h-3.5" />
                                   Catat Kembali
@@ -798,17 +810,17 @@ export function AdminDashboard({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Manajemen Koleksi Buku
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Tambah, perbarui bibliografi, kelola stok eksemplar, dan kelompokkan berdasarkan kategori.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={openAddBook}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Tambah Koleksi Baru
@@ -817,19 +829,19 @@ export function AdminDashboard({
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#61536E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[var(--color-ink-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     value={bookSearch}
                     onChange={(e) => setBookSearch(e.target.value)}
                     placeholder="Cari judul, penulis, ISBN..."
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white pl-10 pr-4 py-2.5 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white pl-10 pr-4 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   />
                 </div>
                 <select
                   value={bookCatFilter}
                   onChange={(e) => setBookCatFilter(e.target.value)}
-                  className="rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2.5 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                  className="rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                 >
                   <option value="Semua">Semua Kategori</option>
                   {LIBRARY_CATEGORIES.map((c) => (
@@ -840,10 +852,10 @@ export function AdminDashboard({
                 </select>
               </div>
 
-              <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
+              <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                    <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                       <tr>
                         <th className="py-3 px-4 font-semibold">Buku & ISBN</th>
                         <th className="py-3 px-4 font-semibold">Kategori / Jenis</th>
@@ -853,9 +865,9 @@ export function AdminDashboard({
                         <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                    <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                       {filteredBooks.map((book) => (
-                        <tr key={book.id} className="hover:bg-[#FAF8FC]">
+                        <tr key={book.id} className="hover:bg-[var(--color-page)]">
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-3">
                               <BookCover
@@ -867,25 +879,29 @@ export function AdminDashboard({
                                 <button
                                   type="button"
                                   onClick={() => onSelectBook(book.id)}
-                                  className="font-semibold text-xs text-[#1F1726] hover:text-[#5B3E6D] text-left line-clamp-1 cursor-pointer"
+                                  className="font-semibold text-xs text-[var(--color-ink)] hover:text-[var(--color-primary-text)] text-left line-clamp-1 cursor-pointer"
                                 >
                                   {book.title}
                                 </button>
-                                <p className="text-xs text-[#61536E] truncate">{book.author}</p>
-                                <p className="text-[11px] font-mono text-[#61536E]">{book.isbn}</p>
+                                <p className="text-xs text-[var(--color-ink-muted)] truncate">
+                                  {book.author}
+                                </p>
+                                <p className="text-[11px] font-mono text-[var(--color-ink-muted)]">
+                                  {book.isbn}
+                                </p>
                               </div>
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 text-xs text-[#3B2F47]">
+                          <td className="py-3.5 px-4 text-xs text-[var(--color-ink)]">
                             <p className="font-medium">{book.category}</p>
-                            <p className="text-[#61536E]">{book.collectionType}</p>
+                            <p className="text-[var(--color-ink-muted)]">{book.collectionType}</p>
                           </td>
-                          <td className="py-3.5 px-4 text-xs text-[#61536E]">
+                          <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)]">
                             <p>{book.publisher}</p>
                             <p className="font-mono">{book.publishYear}</p>
                           </td>
                           <td className="py-3.5 px-4 text-xs font-mono">
-                            <span className="font-semibold text-[#1F1726]">
+                            <span className="font-semibold text-[var(--color-ink)]">
                               {book.availableCopies}
                             </span>{' '}
                             / {book.totalCopies}
@@ -894,7 +910,7 @@ export function AdminDashboard({
                             <span
                               className={`font-semibold ${
                                 book.status === 'Tersedia'
-                                  ? 'text-[#2C5E3B]'
+                                  ? 'text-[#215E38]'
                                   : book.status === 'Pemeliharaan'
                                     ? 'text-[#8C5319]'
                                     : 'text-[#A62828]'
@@ -909,7 +925,7 @@ export function AdminDashboard({
                                 type="button"
                                 onClick={() => openEditBook(book)}
                                 aria-label={`Edit ${book.title}`}
-                                className="p-2 rounded-lg border border-[#E1D7EA] text-[#61536E] hover:text-[#5B3E6D] hover:bg-[#EFE9F4] cursor-pointer"
+                                className="p-2 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/25 text-[var(--color-ink)] hover:bg-[var(--color-blueberry)]/50 cursor-pointer"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
@@ -925,7 +941,7 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => setDeletingBookId(null)}
-                                    className="px-2 py-1 rounded border border-[#CFC2DC] text-xs cursor-pointer"
+                                    className="px-2 py-1 rounded border border-[var(--color-border-main)] text-xs cursor-pointer"
                                   >
                                     Batal
                                   </button>
@@ -935,7 +951,7 @@ export function AdminDashboard({
                                   type="button"
                                   onClick={() => setDeletingBookId(book.id)}
                                   aria-label={`Hapus ${book.title}`}
-                                  className="p-2 rounded-lg border border-[#E1D7EA] text-[#61536E] hover:text-[#A62828] hover:bg-[#FDF2F2] cursor-pointer"
+                                  className="p-2 rounded-lg border border-[var(--color-border-main)] text-[var(--color-ink-muted)] hover:text-[#A62828] hover:bg-[#FDF2F2] cursor-pointer"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -956,16 +972,16 @@ export function AdminDashboard({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Sirkulasi Peminjaman, Pengembalian & Reservasi
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Persetujuan permintaan, pencatatan pengembalian, perpanjangan, dan pemantauan reservasi.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-[#EFE9F4] overflow-x-auto">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--color-lilac-soft)] border border-[var(--color-border-main)]/50 overflow-x-auto">
                 {(
                   [
                     { id: 'all', label: `Semua (${transactions.length})` },
@@ -982,8 +998,8 @@ export function AdminDashboard({
                     onClick={() => setTrxSubTab(item.id)}
                     className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       trxSubTab === item.id
-                        ? 'bg-white text-[#1F1726] shadow-xs'
-                        : 'text-[#61536E] hover:text-[#1F1726]'
+                        ? 'bg-[var(--color-primary)] text-[var(--color-primary-ink)] font-semibold shadow-xs'
+                        : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                     }`}
                   >
                     {item.label}
@@ -992,10 +1008,10 @@ export function AdminDashboard({
               </div>
 
               {trxSubTab === 'reservations' ? (
-                <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
+                <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                      <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                         <tr>
                           <th className="py-3 px-5 font-semibold">Anggota</th>
                           <th className="py-3 px-5 font-semibold">Judul Buku</th>
@@ -1004,7 +1020,7 @@ export function AdminDashboard({
                           <th className="py-3 px-5 font-semibold text-right">Aksi</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                      <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                         {reservations.map((res) => {
                           const member = userMap.get(res.userId);
                           const book = bookMap.get(res.bookId);
@@ -1012,15 +1028,17 @@ export function AdminDashboard({
                           return (
                             <tr key={res.id}>
                               <td className="py-3.5 px-5 text-xs">
-                                <p className="font-medium text-[#1F1726]">
+                                <p className="font-medium text-[var(--color-ink)]">
                                   {member?.fullName || res.userId}
                                 </p>
-                                <p className="font-mono text-[#61536E]">{member?.memberCode}</p>
+                                <p className="font-mono text-[var(--color-ink-muted)]">
+                                  {member?.memberCode}
+                                </p>
                               </td>
-                              <td className="py-3.5 px-5 text-xs text-[#1F1726]">
+                              <td className="py-3.5 px-5 text-xs text-[var(--color-ink)]">
                                 {book?.title || res.bookId}
                               </td>
-                              <td className="py-3.5 px-5 text-xs text-[#61536E]">
+                              <td className="py-3.5 px-5 text-xs text-[var(--color-ink-muted)]">
                                 {formatDateId(res.createdAt)}
                               </td>
                               <td className="py-3.5 px-5 text-xs">
@@ -1053,10 +1071,10 @@ export function AdminDashboard({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
+                <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                      <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                         <tr>
                           <th className="py-3 px-4 font-semibold">Anggota</th>
                           <th className="py-3 px-4 font-semibold">Judul Buku</th>
@@ -1067,36 +1085,38 @@ export function AdminDashboard({
                           <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                      <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                         {filteredTransactions.map((trx) => {
                           const member = userMap.get(trx.userId);
                           const book = bookMap.get(trx.bookId);
                           const st = getTransactionLabel(trx.status);
                           return (
-                            <tr key={trx.id} className="hover:bg-[#FAF8FC]">
+                            <tr key={trx.id} className="hover:bg-[var(--color-page)]">
                               <td className="py-3.5 px-4 text-xs">
-                                <p className="font-medium text-[#1F1726]">
+                                <p className="font-medium text-[var(--color-ink)]">
                                   {member?.fullName || trx.userId}
                                 </p>
-                                <p className="font-mono text-[#61536E]">{member?.memberCode}</p>
+                                <p className="font-mono text-[var(--color-ink-muted)]">
+                                  {member?.memberCode}
+                                </p>
                               </td>
-                              <td className="py-3.5 px-4 text-xs text-[#1F1726] max-w-[240px]">
+                              <td className="py-3.5 px-4 text-xs text-[var(--color-ink)] max-w-[240px]">
                                 <p className="font-medium line-clamp-1">
                                   {book?.title || trx.bookId}
                                 </p>
                                 {trx.notes && (
-                                  <p className="text-[11px] text-[#61536E] truncate">
+                                  <p className="text-[11px] text-[var(--color-ink-muted)] truncate">
                                     Catatan: {trx.notes}
                                   </p>
                                 )}
                               </td>
-                              <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                              <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                 {formatDateId(trx.borrowDate || trx.requestDate)}
                               </td>
-                              <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                              <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                 {formatDateId(trx.dueDate)}
                               </td>
-                              <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                              <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                 {formatDateId(trx.returnDate)}
                               </td>
                               <td className="py-3.5 px-4 text-xs whitespace-nowrap">
@@ -1108,14 +1128,14 @@ export function AdminDashboard({
                                     <button
                                       type="button"
                                       onClick={() => handleApprove(trx.id)}
-                                      className="px-2.5 py-1 rounded bg-[#5B3E6D] text-[#FAF8FC] text-xs font-medium cursor-pointer"
+                                      className="px-2.5 py-1 rounded bg-[var(--color-primary)] text-[var(--color-primary-ink)] text-xs font-semibold cursor-pointer"
                                     >
                                       Setujui
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setRejectingTrxId(trx.id)}
-                                      className="px-2.5 py-1 rounded border border-[#CFC2DC] text-xs text-[#61536E] hover:text-[#8F1D1D] cursor-pointer"
+                                      className="px-2.5 py-1 rounded border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 text-xs text-[var(--color-ink)] hover:text-[#8F1D1D] cursor-pointer"
                                     >
                                       Tolak
                                     </button>
@@ -1126,7 +1146,7 @@ export function AdminDashboard({
                                     <button
                                       type="button"
                                       onClick={() => handleReturn(trx.id)}
-                                      className="px-2.5 py-1 rounded bg-[#2C5E3B] text-white text-xs font-medium cursor-pointer"
+                                      className="px-2.5 py-1 rounded bg-[#215E38] text-white text-xs font-medium cursor-pointer"
                                     >
                                       Kembalikan
                                     </button>
@@ -1135,7 +1155,7 @@ export function AdminDashboard({
                                         <button
                                           type="button"
                                           onClick={() => handleExtend(trx.id)}
-                                          className="px-2.5 py-1 rounded border border-[#CFC2DC] text-xs text-[#5B3E6D] cursor-pointer"
+                                          className="px-2.5 py-1 rounded border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 text-xs font-medium text-[var(--color-ink)] cursor-pointer"
                                         >
                                           Perpanjang
                                         </button>
@@ -1159,17 +1179,17 @@ export function AdminDashboard({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Manajemen Data Anggota
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Kelola akun anggota, status keanggotaan, dan tinjau riwayat peminjaman masing-masing.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={openAddMember}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Tambah Anggota
@@ -1178,13 +1198,13 @@ export function AdminDashboard({
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#61536E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[var(--color-ink-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     value={memberSearch}
                     onChange={(e) => setMemberSearch(e.target.value)}
                     placeholder="Cari nama, nomor identitas anggota, email, telepon..."
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white pl-10 pr-4 py-2.5 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white pl-10 pr-4 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   />
                 </div>
                 <select
@@ -1192,7 +1212,7 @@ export function AdminDashboard({
                   onChange={(e) =>
                     setMemberStatusFilter(e.target.value as 'Semua' | MembershipStatus)
                   }
-                  className="rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2.5 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                  className="rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                 >
                   <option value="Semua">Semua Status</option>
                   <option value="Aktif">Aktif</option>
@@ -1201,10 +1221,10 @@ export function AdminDashboard({
                 </select>
               </div>
 
-              <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
+              <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                    <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                       <tr>
                         <th className="py-3 px-4 font-semibold">No. Identitas & Nama</th>
                         <th className="py-3 px-4 font-semibold">Email & Telepon</th>
@@ -1215,7 +1235,7 @@ export function AdminDashboard({
                         <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                    <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                       {filteredMembers.map((m) => {
                         const activeCount = transactions.filter(
                           (t) =>
@@ -1223,26 +1243,30 @@ export function AdminDashboard({
                             (t.status === 'borrowed' || t.status === 'overdue')
                         ).length;
                         return (
-                          <tr key={m.id} className="hover:bg-[#FAF8FC]">
+                          <tr key={m.id} className="hover:bg-[var(--color-page)]">
                             <td className="py-3.5 px-4">
-                              <p className="font-semibold text-xs text-[#1F1726]">{m.fullName}</p>
-                              <p className="text-[11px] font-mono text-[#5B3E6D]">{m.memberCode}</p>
+                              <p className="font-semibold text-xs text-[var(--color-ink)]">
+                                {m.fullName}
+                              </p>
+                              <p className="text-[11px] font-mono text-[var(--color-primary-text)]">
+                                {m.memberCode}
+                              </p>
                             </td>
-                            <td className="py-3.5 px-4 text-xs text-[#61536E]">
+                            <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)]">
                               <p>{m.email}</p>
                               <p className="font-mono">{m.phone}</p>
                             </td>
-                            <td className="py-3.5 px-4 text-xs text-[#3B2F47]">
+                            <td className="py-3.5 px-4 text-xs text-[var(--color-ink)]">
                               {m.role === 'admin' ? 'Administrator' : 'Member'}
                             </td>
-                            <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                            <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                               {formatDateId(m.registrationDate)}
                             </td>
                             <td className="py-3.5 px-4 text-xs whitespace-nowrap">
                               <span
                                 className={`font-semibold ${
                                   m.membershipStatus === 'Aktif'
-                                    ? 'text-[#2C5E3B]'
+                                    ? 'text-[#215E38]'
                                     : m.membershipStatus === 'Ditangguhkan'
                                       ? 'text-[#8C5319]'
                                       : 'text-[#A62828]'
@@ -1256,7 +1280,7 @@ export function AdminDashboard({
                               <button
                                 type="button"
                                 onClick={() => setHistoryMember(m)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E1D7EA] text-xs font-medium text-[#3B2F47] hover:bg-[#EFE9F4] cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/25 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-blueberry)]/50 cursor-pointer"
                               >
                                 <History className="w-3.5 h-3.5" />
                                 Riwayat
@@ -1264,7 +1288,7 @@ export function AdminDashboard({
                               <button
                                 type="button"
                                 onClick={() => openEditMember(m)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E1D7EA] text-xs font-medium text-[#5B3E6D] hover:bg-[#EFE9F4] cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-lilac)] cursor-pointer"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                                 Edit
@@ -1285,10 +1309,10 @@ export function AdminDashboard({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Sistem Pelaporan Otomatis
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Saring laporan berdasarkan jenis dan rentang tanggal, lalu unduh dalam format PDF atau Excel (.xlsx).
                   </p>
                 </div>
@@ -1296,7 +1320,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => downloadReportPdf(reportPreview)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Unduh PDF
@@ -1304,7 +1328,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => downloadReportExcel(reportPreview)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#5B3E6D] bg-white hover:bg-[#EFE9F4] text-xs font-semibold text-[#5B3E6D] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)] hover:bg-[var(--color-blueberry-hover)] text-xs font-semibold text-[var(--color-ink)] cursor-pointer"
                   >
                     <FileSpreadsheet className="w-4 h-4" />
                     Unduh Excel (.xlsx)
@@ -1313,15 +1337,15 @@ export function AdminDashboard({
               </div>
 
               {/* Filter Panel */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl border border-[#E1D7EA] bg-[#EFE9F4]/45 p-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl border border-[var(--color-border-main)] bg-[var(--color-lilac)]/40 p-5">
                 <div>
-                  <label className="block text-xs font-medium text-[#61536E] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
                     Jenis Laporan
                   </label>
                   <select
                     value={reportType}
                     onChange={(e) => setReportType(e.target.value as ReportType)}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   >
                     <option value="transactions">Transaksi Peminjaman & Pengembalian</option>
                     <option value="collections">Koleksi Buku</option>
@@ -1332,35 +1356,35 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#61536E] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
                     Dari Tanggal
                   </label>
                   <input
                     type="date"
                     value={reportStart}
                     onChange={(e) => setReportStart(e.target.value)}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm font-mono text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm font-mono text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#61536E] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
                     Sampai Tanggal
                   </label>
                   <input
                     type="date"
                     value={reportEnd}
                     onChange={(e) => setReportEnd(e.target.value)}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm font-mono text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm font-mono text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#61536E] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1.5">
                     Kategori Koleksi
                   </label>
                   <select
                     value={reportCategory}
                     onChange={(e) => setReportCategory(e.target.value)}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
                   >
                     <option value="Semua">Semua Kategori</option>
                     {LIBRARY_CATEGORIES.map((c) => (
@@ -1375,9 +1399,12 @@ export function AdminDashboard({
               {/* Report Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
                 {reportPreview.summaryMetrics.map((m) => (
-                  <div key={m.label} className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                    <p className="text-xs text-[#61536E]">{m.label}</p>
-                    <p className="mt-1 font-editorial text-2xl font-semibold text-[#5B3E6D]">
+                  <div
+                    key={m.label}
+                    className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4"
+                  >
+                    <p className="text-xs text-[var(--color-ink-muted)]">{m.label}</p>
+                    <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-primary-text)]">
                       {m.value}
                     </p>
                   </div>
@@ -1385,16 +1412,16 @@ export function AdminDashboard({
               </div>
 
               {/* Report Preview Table */}
-              <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
-                <div className="px-5 py-4 border-b border-[#E1D7EA]">
-                  <h3 className="font-editorial text-base font-semibold text-[#1F1726]">
+              <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
+                <div className="px-5 py-4 border-b border-[var(--color-border-main)] bg-[var(--color-lilac)]/25">
+                  <h3 className="font-editorial text-base font-semibold text-[var(--color-ink)]">
                     {reportPreview.title}
                   </h3>
-                  <p className="text-xs text-[#61536E]">{reportPreview.subtitle}</p>
+                  <p className="text-xs text-[var(--color-ink-muted)]">{reportPreview.subtitle}</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-[#61536E]">
+                    <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-[var(--color-ink)]">
                       <tr>
                         {reportPreview.headers.map((h) => (
                           <th key={h} className="py-3 px-4 font-semibold whitespace-nowrap">
@@ -1403,21 +1430,21 @@ export function AdminDashboard({
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                    <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                       {reportPreview.rows.length === 0 ? (
                         <tr>
                           <td
                             colSpan={reportPreview.headers.length}
-                            className="py-8 text-center text-[#61536E]"
+                            className="py-8 text-center text-[var(--color-ink-muted)]"
                           >
                             Tidak ada data untuk rentang filter yang dipilih.
                           </td>
                         </tr>
                       ) : (
                         reportPreview.rows.map((row, idx) => (
-                          <tr key={idx} className="hover:bg-[#FAF8FC]">
+                          <tr key={idx} className="hover:bg-[var(--color-page)]">
                             {row.map((cell, cIdx) => (
-                              <td key={cIdx} className="py-3 px-4 text-[#1F1726]">
+                              <td key={cIdx} className="py-3 px-4 text-[var(--color-ink)]">
                                 {cell}
                               </td>
                             ))}
@@ -1435,21 +1462,21 @@ export function AdminDashboard({
           {tab === 'settings' && (
             <div className="space-y-8">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                   Pengaturan Sistem Perpustakaan
                 </h2>
-                <p className="text-sm text-[#61536E]">
+                <p className="text-sm text-[var(--color-ink-muted)]">
                   Aturan peminjaman di bawah ini langsung diterapkan secara otomatis pada seluruh proses transaksi berikutnya.
                 </p>
               </div>
 
               <form
                 onSubmit={handleSaveSettings}
-                className="max-w-3xl rounded-2xl border border-[#E1D7EA] bg-white p-6 sm:p-8 space-y-6"
+                className="max-w-3xl rounded-2xl border border-[var(--color-border-main)] bg-white p-6 sm:p-8 space-y-6"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+                    <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
                       Maksimal Buku Dipinjam per Anggota
                     </label>
                     <input
@@ -1463,11 +1490,11 @@ export function AdminDashboard({
                           maxBooksPerMember: Number(e.target.value),
                         }))
                       }
-                      className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm font-mono text-[#1F1726]"
+                      className="w-full rounded-lg border border-[var(--color-border-main)] bg-[var(--color-page)] px-3.5 py-2 text-sm font-mono text-[var(--color-ink)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+                    <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
                       Durasi Peminjaman Standar (Hari)
                     </label>
                     <input
@@ -1481,11 +1508,11 @@ export function AdminDashboard({
                           loanDurationDays: Number(e.target.value),
                         }))
                       }
-                      className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm font-mono text-[#1F1726]"
+                      className="w-full rounded-lg border border-[var(--color-border-main)] bg-[var(--color-page)] px-3.5 py-2 text-sm font-mono text-[var(--color-ink)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+                    <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
                       Maksimal Kali Perpanjangan
                     </label>
                     <input
@@ -1499,11 +1526,11 @@ export function AdminDashboard({
                           maxExtensions: Number(e.target.value),
                         }))
                       }
-                      className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm font-mono text-[#1F1726]"
+                      className="w-full rounded-lg border border-[var(--color-border-main)] bg-[var(--color-page)] px-3.5 py-2 text-sm font-mono text-[var(--color-ink)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+                    <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
                       Tambahan Hari per Perpanjangan
                     </label>
                     <input
@@ -1517,18 +1544,18 @@ export function AdminDashboard({
                           extensionDays: Number(e.target.value),
                         }))
                       }
-                      className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm font-mono text-[#1F1726]"
+                      className="w-full rounded-lg border border-[var(--color-border-main)] bg-[var(--color-page)] px-3.5 py-2 text-sm font-mono text-[var(--color-ink)]"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-[#E1D7EA]">
+                <div className="space-y-3 pt-4 border-t border-[var(--color-border-soft)]">
                   <label className="flex items-center justify-between gap-4 cursor-pointer">
                     <div>
-                      <p className="text-sm font-medium text-[#1F1726]">
+                      <p className="text-sm font-medium text-[var(--color-ink)]">
                         Aktifkan Layanan Peminjaman Online
                       </p>
-                      <p className="text-xs text-[#61536E]">
+                      <p className="text-xs text-[var(--color-ink-muted)]">
                         Jika dimatikan, anggota tidak dapat mengajukan peminjaman baru.
                       </p>
                     </div>
@@ -1538,16 +1565,16 @@ export function AdminDashboard({
                       onChange={(e) =>
                         setSettingsForm((s) => ({ ...s, borrowingEnabled: e.target.checked }))
                       }
-                      className="w-4 h-4 accent-[#5B3E6D]"
+                      className="w-4 h-4 accent-[var(--color-primary)]"
                     />
                   </label>
 
                   <label className="flex items-center justify-between gap-4 cursor-pointer">
                     <div>
-                      <p className="text-sm font-medium text-[#1F1726]">
+                      <p className="text-sm font-medium text-[var(--color-ink)]">
                         Izinkan Perpanjangan Masa Pinjam
                       </p>
-                      <p className="text-xs text-[#61536E]">
+                      <p className="text-xs text-[var(--color-ink-muted)]">
                         Anggota dapat memperpanjang tenggat selama belum terlambat.
                       </p>
                     </div>
@@ -1557,16 +1584,16 @@ export function AdminDashboard({
                       onChange={(e) =>
                         setSettingsForm((s) => ({ ...s, allowExtension: e.target.checked }))
                       }
-                      className="w-4 h-4 accent-[#5B3E6D]"
+                      className="w-4 h-4 accent-[var(--color-primary)]"
                     />
                   </label>
 
                   <label className="flex items-center justify-between gap-4 cursor-pointer">
                     <div>
-                      <p className="text-sm font-medium text-[#1F1726]">
+                      <p className="text-sm font-medium text-[var(--color-ink)]">
                         Izinkan Reservasi Buku yang Sedang Dipinjam
                       </p>
-                      <p className="text-xs text-[#61536E]">
+                      <p className="text-xs text-[var(--color-ink-muted)]">
                         Anggota masuk daftar antrean dan mendapat notifikasi saat buku kembali.
                       </p>
                     </div>
@@ -1576,16 +1603,16 @@ export function AdminDashboard({
                       onChange={(e) =>
                         setSettingsForm((s) => ({ ...s, allowReservation: e.target.checked }))
                       }
-                      className="w-4 h-4 accent-[#5B3E6D]"
+                      className="w-4 h-4 accent-[var(--color-primary)]"
                     />
                   </label>
 
                   <label className="flex items-center justify-between gap-4 cursor-pointer">
                     <div>
-                      <p className="text-sm font-medium text-[#1F1726]">
+                      <p className="text-sm font-medium text-[var(--color-ink)]">
                         Persetujuan Peminjaman Otomatis
                       </p>
-                      <p className="text-xs text-[#61536E]">
+                      <p className="text-xs text-[var(--color-ink-muted)]">
                         Pengajuan anggota langsung berstatus disetujui tanpa menunggu antrean admin.
                       </p>
                     </div>
@@ -1598,7 +1625,7 @@ export function AdminDashboard({
                           autoApproveRequests: e.target.checked,
                         }))
                       }
-                      className="w-4 h-4 accent-[#5B3E6D]"
+                      className="w-4 h-4 accent-[var(--color-primary)]"
                     />
                   </label>
                 </div>
@@ -1606,7 +1633,7 @@ export function AdminDashboard({
                 <button
                   type="submit"
                   disabled={savingSettings}
-                  className="px-5 py-2.5 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] disabled:opacity-60 text-sm font-semibold text-[#FAF8FC] cursor-pointer"
+                  className="px-5 py-2.5 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-60 text-sm font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                 >
                   {savingSettings ? 'Menyimpan...' : 'Simpan Ketentuan Sistem'}
                 </button>
@@ -1620,16 +1647,16 @@ export function AdminDashboard({
 
       {/* MODAL: ADD / EDIT BOOK */}
       {isBookModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1726]/55 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FAF8FC] border border-[#E1D7EA] p-6 sm:p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/55 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--color-page)] border border-[var(--color-border-main)] p-6 sm:p-8 shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-editorial text-xl font-semibold text-[#1F1726]">
+              <h3 className="font-editorial text-xl font-semibold text-[var(--color-ink)]">
                 {editingBook ? 'Edit Koleksi Buku' : 'Tambah Koleksi Buku Baru'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsBookModalOpen(false)}
-                className="p-2 rounded-lg text-[#61536E] hover:bg-[#EFE9F4]"
+                className="p-2 rounded-lg text-[var(--color-ink-muted)] hover:bg-[var(--color-lilac-soft)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1638,7 +1665,7 @@ export function AdminDashboard({
             <form onSubmit={handleSaveBook} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Judul Buku
                   </label>
                   <input
@@ -1646,42 +1673,48 @@ export function AdminDashboard({
                     required
                     value={bookForm.title}
                     onChange={(e) => setBookForm((f) => ({ ...f, title: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">ISBN</label>
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                    ISBN
+                  </label>
                   <input
                     type="text"
                     required
                     value={bookForm.isbn}
                     onChange={(e) => setBookForm((f) => ({ ...f, isbn: e.target.value }))}
                     placeholder="978-602-xxxx-xx-x"
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm font-mono"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">Penulis</label>
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                    Penulis
+                  </label>
                   <input
                     type="text"
                     required
                     value={bookForm.author}
                     onChange={(e) => setBookForm((f) => ({ ...f, author: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">Penerbit</label>
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                    Penerbit
+                  </label>
                   <input
                     type="text"
                     required
                     value={bookForm.publisher}
                     onChange={(e) => setBookForm((f) => ({ ...f, publisher: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Tahun Terbit
                   </label>
                   <input
@@ -1693,15 +1726,17 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setBookForm((f) => ({ ...f, publishYear: Number(e.target.value) }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm font-mono"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">Kategori</label>
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                    Kategori
+                  </label>
                   <select
                     value={bookForm.category}
                     onChange={(e) => setBookForm((f) => ({ ...f, category: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     {LIBRARY_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -1711,7 +1746,7 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Jenis Koleksi
                   </label>
                   <select
@@ -1722,7 +1757,7 @@ export function AdminDashboard({
                         collectionType: e.target.value as CollectionType,
                       }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     {COLLECTION_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -1732,7 +1767,7 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Jumlah Eksemplar
                   </label>
                   <input
@@ -1744,11 +1779,11 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setBookForm((f) => ({ ...f, totalCopies: Number(e.target.value) }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm font-mono"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Status Koleksi
                   </label>
                   <select
@@ -1756,7 +1791,7 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setBookForm((f) => ({ ...f, status: e.target.value as BookStatus }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     <option value="Tersedia">Tersedia</option>
                     <option value="Dipinjam Semua">Dipinjam Semua</option>
@@ -1764,13 +1799,13 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Pilihan Sampul Buku
                   </label>
                   <select
                     value={bookForm.coverUrl}
                     onChange={(e) => setBookForm((f) => ({ ...f, coverUrl: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     {CURATED_COVERS.map((c) => (
                       <option key={c.label} value={c.url}>
@@ -1780,7 +1815,7 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Deskripsi / Sinopsis
                   </label>
                   <textarea
@@ -1789,22 +1824,22 @@ export function AdminDashboard({
                     onChange={(e) =>
                       setBookForm((f) => ({ ...f, description: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#E1D7EA]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--color-border-soft)]">
                 <button
                   type="button"
                   onClick={() => setIsBookModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-[#CFC2DC] text-xs font-medium text-[#61536E] cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 text-xs font-medium text-[var(--color-ink)] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                 >
                   {editingBook ? 'Simpan Perubahan' : 'Tambahkan Buku'}
                 </button>
@@ -1816,12 +1851,12 @@ export function AdminDashboard({
 
       {/* MODAL: REJECT REASON */}
       {rejectingTrxId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1726]/55 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-[#FAF8FC] border border-[#E1D7EA] p-6 shadow-2xl space-y-4">
-            <h3 className="font-editorial text-lg font-semibold text-[#1F1726]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/55 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-[var(--color-page)] border border-[var(--color-border-main)] p-6 shadow-2xl space-y-4">
+            <h3 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
               Tolak Permintaan Peminjaman
             </h3>
-            <p className="text-xs text-[#61536E]">
+            <p className="text-xs text-[var(--color-ink-muted)]">
               Berikan alasan penolakan agar anggota menerima notifikasi yang jelas.
             </p>
             <textarea
@@ -1829,7 +1864,7 @@ export function AdminDashboard({
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder="Contoh: Buku sedang disiapkan untuk keperluan reservasi prioritas."
-              className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+              className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -1838,7 +1873,7 @@ export function AdminDashboard({
                   setRejectingTrxId(null);
                   setRejectionReason('');
                 }}
-                className="px-4 py-2 rounded-lg border border-[#CFC2DC] text-xs font-medium cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[var(--color-border-main)] text-xs font-medium cursor-pointer"
               >
                 Batal
               </button>
@@ -1856,23 +1891,23 @@ export function AdminDashboard({
 
       {/* MODAL: ADD / EDIT MEMBER */}
       {isMemberModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1726]/55 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#FAF8FC] border border-[#E1D7EA] p-6 sm:p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/55 p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-[var(--color-page)] border border-[var(--color-border-main)] p-6 sm:p-8 shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-editorial text-xl font-semibold text-[#1F1726]">
+              <h3 className="font-editorial text-xl font-semibold text-[var(--color-ink)]">
                 {editingMember ? 'Edit Data Anggota' : 'Tambah Anggota Baru'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsMemberModalOpen(false)}
-                className="p-2 rounded-lg text-[#61536E] hover:bg-[#EFE9F4]"
+                className="p-2 rounded-lg text-[var(--color-ink-muted)] hover:bg-[var(--color-lilac-soft)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleSaveMember} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                   Nama Lengkap
                 </label>
                 <input
@@ -1880,21 +1915,23 @@ export function AdminDashboard({
                   required
                   value={memberForm.fullName}
                   onChange={(e) => setMemberForm((f) => ({ ...f, fullName: e.target.value }))}
-                  className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#1F1726] mb-1">Email</label>
+                <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                  Email
+                </label>
                 <input
                   type="email"
                   required
                   value={memberForm.email}
                   onChange={(e) => setMemberForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                   Nomor Telepon
                 </label>
                 <input
@@ -1902,25 +1939,25 @@ export function AdminDashboard({
                   required
                   value={memberForm.phone}
                   onChange={(e) => setMemberForm((f) => ({ ...f, phone: e.target.value }))}
-                  className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                 />
               </div>
               {!editingMember && (
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Kata Sandi Awal (opsional, default: Member123!)
                   </label>
                   <input
                     type="password"
                     value={memberForm.password}
                     onChange={(e) => setMemberForm((f) => ({ ...f, password: e.target.value }))}
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3.5 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm"
                   />
                 </div>
               )}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
                     Status Keanggotaan
                   </label>
                   <select
@@ -1931,7 +1968,7 @@ export function AdminDashboard({
                         membershipStatus: e.target.value as MembershipStatus,
                       }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     <option value="Aktif">Aktif</option>
                     <option value="Ditangguhkan">Ditangguhkan</option>
@@ -1939,30 +1976,32 @@ export function AdminDashboard({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1F1726] mb-1">Peran</label>
+                  <label className="block text-xs font-medium text-[var(--color-ink)] mb-1">
+                    Peran
+                  </label>
                   <select
                     value={memberForm.role}
                     onChange={(e) =>
                       setMemberForm((f) => ({ ...f, role: e.target.value as UserRole }))
                     }
-                    className="w-full rounded-lg border border-[#CFC2DC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3 py-2 text-sm"
                   >
                     <option value="member">Member</option>
                     <option value="admin">Administrator</option>
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#E1D7EA]">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--color-border-soft)]">
                 <button
                   type="button"
                   onClick={() => setIsMemberModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-[#CFC2DC] text-xs font-medium cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[var(--color-border-main)] text-xs font-medium cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#5B3E6D] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[var(--color-primary)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                 >
                   Simpan Data Anggota
                 </button>
@@ -1974,14 +2013,14 @@ export function AdminDashboard({
 
       {/* MODAL: MEMBER TRANSACTION HISTORY */}
       {historyMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1726]/55 p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#FAF8FC] border border-[#E1D7EA] p-6 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E1D7EA]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/55 p-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--color-page)] border border-[var(--color-border-main)] p-6 shadow-2xl space-y-4">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--color-border-soft)]">
               <div>
-                <h3 className="font-editorial text-xl font-semibold text-[#1F1726]">
+                <h3 className="font-editorial text-xl font-semibold text-[var(--color-ink)]">
                   Riwayat Peminjaman · {historyMember.fullName}
                 </h3>
-                <p className="text-xs font-mono text-[#61536E] mt-0.5">
+                <p className="text-xs font-mono text-[var(--color-ink-muted)] mt-0.5">
                   {historyMember.memberCode} · {historyMember.email} · Status:{' '}
                   {historyMember.membershipStatus}
                 </p>
@@ -1989,7 +2028,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setHistoryMember(null)}
-                className="p-2 rounded-lg text-[#61536E] hover:bg-[#EFE9F4]"
+                className="p-2 rounded-lg text-[var(--color-ink-muted)] hover:bg-[var(--color-lilac-soft)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1999,23 +2038,23 @@ export function AdminDashboard({
               const memberTrx = transactions.filter((t) => t.userId === historyMember.id);
               if (memberTrx.length === 0) {
                 return (
-                  <p className="py-8 text-center text-sm text-[#61536E]">
+                  <p className="py-8 text-center text-sm text-[var(--color-ink-muted)]">
                     Anggota ini belum memiliki riwayat transaksi peminjaman.
                   </p>
                 );
               }
               return (
-                <div className="divide-y divide-[#E1D7EA] tabular-nums">
+                <div className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                   {memberTrx.map((t) => {
                     const bk = bookMap.get(t.bookId);
                     const st = getTransactionLabel(t.status);
                     return (
                       <div key={t.id} className="py-3 flex items-center justify-between gap-4">
                         <div>
-                          <p className="text-sm font-medium text-[#1F1726]">
+                          <p className="text-sm font-medium text-[var(--color-ink)]">
                             {bk?.title || t.bookId}
                           </p>
-                          <p className="text-xs text-[#61536E] mt-0.5">
+                          <p className="text-xs text-[var(--color-ink-muted)] mt-0.5">
                             Pinjam: {formatDateId(t.borrowDate || t.requestDate)} · Batas:{' '}
                             {formatDateId(t.dueDate)} · Kembali: {formatDateId(t.returnDate)}
                           </p>

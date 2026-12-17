@@ -1,6 +1,3 @@
-import fs from 'fs';
-import path from 'path';
-import crypto from 'crypto';
 import type {
   AppNotification,
   Book,
@@ -10,7 +7,7 @@ import type {
   Transaction,
   User,
   WishlistItem,
-} from '../src/types.ts';
+} from '../types';
 
 export interface StoredUser extends User {
   passwordHash: string;
@@ -27,22 +24,94 @@ export interface LibraryDatabase {
   settings: LibrarySettings;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
-const DB_FILE = path.join(DATA_DIR, 'path-library-db.json');
+function sha256Hex(input: string): string {
+  const bytes = new TextEncoder().encode(input);
+  const K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]);
+  const H = new Uint32Array([
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+  ]);
+  const bitLen = bytes.length * 8;
+  const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+  const padded = new Uint8Array(paddedLen);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+  const W = new Uint32Array(64);
+  const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
+
+  for (let i = 0; i < paddedLen; i += 64) {
+    for (let t = 0; t < 16; t++) {
+      W[t] = view.getUint32(i + t * 4, false);
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+      const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+    }
+
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+
+    H[0] = (H[0] + a) >>> 0;
+    H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0;
+    H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0;
+    H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0;
+    H[7] = (H[7] + h) >>> 0;
+  }
+
+  return Array.from(H)
+    .map((v) => v.toString(16).padStart(8, '0'))
+    .join('');
+}
 
 export function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
-  return `${salt}:${derived}`;
+  const bytes = new Uint8Array(12);
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  const salt = Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return `${salt}:${sha256Hex(`${salt}:${password}`)}`;
 }
 
 export function verifyPassword(password: string, storedHash: string): boolean {
-  const [salt, keyHex] = storedHash.split(':');
-  if (!salt || !keyHex) return false;
-  const derived = crypto.scryptSync(password, salt, 64);
-  const keyBuf = Buffer.from(keyHex, 'hex');
-  if (derived.length !== keyBuf.length) return false;
-  return crypto.timingSafeEqual(derived, keyBuf);
+  const [salt, expected] = storedHash.split(':');
+  if (!salt || !expected) return false;
+  return sha256Hex(`${salt}:${password}`) === expected;
 }
 
 export function getInitials(name: string): string {
@@ -51,17 +120,20 @@ export function getInitials(name: string): string {
   return `${parts[0][0] || ''}${parts[parts.length - 1][0] || ''}`.toUpperCase();
 }
 
+export function generateId(prefix: string): string {
+  const rand = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  return `${prefix}_${rand}`;
+}
+
 function daysAgoIso(days: number): string {
-  const d = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
-  return d.toISOString();
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
 
 function daysFromNowIso(days: number): string {
-  const d = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-  return d.toISOString();
+  return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
 }
 
-function createInitialData(): LibraryDatabase {
+export function createInitialSeedData(): LibraryDatabase {
   const users: StoredUser[] = [
     {
       id: 'usr_admin_1',
@@ -141,7 +213,7 @@ function createInitialData(): LibraryDatabase {
       category: 'Arsitektur & Desain',
       collectionType: 'Cetak',
       description:
-        'Eksplorasi mendalam mengenai lengkungan arsitektur tropis modern, penggunaan material bata terakota ekspos, serta pencahayaan alami pada ruang baca publik dan hunian kontemporer.',
+        'Eksplorasi mendalam mengenai lengkungan arsitektur tropis modern, penggunaan material bata ekspos, serta pencahayaan alami pada ruang baca publik dan hunian kontemporer.',
       coverUrl: '/src/assets/images/book_cover_architecture_1797410047203.jpg',
       coverTheme: '#5B3E6D',
       totalCopies: 4,
@@ -674,46 +746,4 @@ function createInitialData(): LibraryDatabase {
     notifications,
     settings,
   };
-}
-
-let cachedDb: LibraryDatabase | null = null;
-
-export function loadDb(): LibraryDatabase {
-  if (cachedDb) return cachedDb;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DB_FILE)) {
-    cachedDb = createInitialData();
-    saveDb(cachedDb);
-    return cachedDb;
-  }
-  try {
-    const raw = fs.readFileSync(DB_FILE, 'utf-8');
-    cachedDb = JSON.parse(raw) as LibraryDatabase;
-    return cachedDb;
-  } catch {
-    cachedDb = createInitialData();
-    saveDb(cachedDb);
-    return cachedDb;
-  }
-}
-
-export function saveDb(db: LibraryDatabase): void {
-  cachedDb = db;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  const tempFile = `${DB_FILE}.tmp`;
-  fs.writeFileSync(tempFile, JSON.stringify(db, null, 2), 'utf-8');
-  fs.renameSync(tempFile, DB_FILE);
-}
-
-export function toPublicUser(u: StoredUser): User {
-  const { passwordHash: _ignored, ...rest } = u;
-  return rest;
-}
-
-export function generateId(prefix: string): string {
-  return `${prefix}_${crypto.randomBytes(6).toString('hex')}`;
 }

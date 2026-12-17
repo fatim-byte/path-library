@@ -1,25 +1,50 @@
 @import "tailwindcss";
 
+:root {
+  --color-page: #FBF7FE;
+  --color-surface: #FFFFFF;
+  --color-primary: #F2619C;
+  --color-primary-hover: #E14C89;
+  --color-primary-ink: #3B1F4A;
+  --color-primary-text: #B82864;
+  --color-lilac: #E7BEF8;
+  --color-lilac-soft: #F4E2FC;
+  --color-blueberry: #93ABD9;
+  --color-blueberry-hover: #7D98CC;
+  --color-lemon: #EDE986;
+  --color-ink: #3B1F4A;
+  --color-ink-muted: #5F446E;
+  --color-border-main: #93ABD9;
+  --color-border-soft: #C9D5EE;
+}
+
 @theme {
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-terracotta: #5B3E6D;
-  --color-terracotta-hover: #482F58;
-  --color-terracotta-soft: #9B7BB5;
-  --color-beige: #EFE9F4;
-  --color-paper: #FAF8FC;
-  --color-ink: #1F1726;
-  --color-ink-muted: #61536E;
-  --color-hairline: #E1D7EA;
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-ink: var(--color-primary-ink);
+  --color-primary-text: var(--color-primary-text);
+  --color-lilac: var(--color-lilac);
+  --color-lilac-soft: var(--color-lilac-soft);
+  --color-blueberry: var(--color-blueberry);
+  --color-blueberry-hover: var(--color-blueberry-hover);
+  --color-lemon: var(--color-lemon);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-border-main: var(--color-border-main);
+  --color-border-soft: var(--color-border-soft);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FAF8FC;
-    color: #1F1726;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     scroll-behavior: smooth;
   }
 

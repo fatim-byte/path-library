@@ -88,8 +88,7 @@ export function MemberDashboard({
   );
 
   const historyLoans = useMemo(
-    () =>
-      transactions.filter((t) => t.status === 'returned' || t.status === 'rejected'),
+    () => transactions.filter((t) => t.status === 'returned' || t.status === 'rejected'),
     [transactions]
   );
 
@@ -154,15 +153,17 @@ export function MemberDashboard({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Sidebar */}
-        <aside className="lg:col-span-3 rounded-2xl border border-[#E1D7EA] bg-[#EFE9F4]/55 p-5 space-y-5 lg:sticky lg:top-24">
-          <div className="flex items-center gap-3.5 pb-4 border-b border-[#E1D7EA]">
-            <div className="w-11 h-11 rounded-full bg-[#5B3E6D] text-[#FAF8FC] flex items-center justify-center font-semibold text-sm shrink-0">
+        {/* Sidebar — Soft Lilac */}
+        <aside className="lg:col-span-3 rounded-2xl border border-[var(--color-border-main)] bg-[var(--color-lilac)]/45 p-5 space-y-5 lg:sticky lg:top-24">
+          <div className="flex items-center gap-3.5 pb-4 border-b border-[var(--color-border-main)]/60">
+            <div className="w-11 h-11 rounded-full bg-[var(--color-primary)] text-[var(--color-primary-ink)] flex items-center justify-center font-bold text-sm shrink-0">
               {user.avatarInitials}
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-sm text-[#1F1726] truncate">{user.fullName}</p>
-              <p className="text-xs font-mono text-[#61536E] tabular-nums truncate">
+              <p className="font-semibold text-sm text-[var(--color-ink)] truncate">
+                {user.fullName}
+              </p>
+              <p className="text-xs font-mono text-[var(--color-ink-muted)] tabular-nums truncate">
                 {user.memberCode} · {user.membershipStatus}
               </p>
             </div>
@@ -179,8 +180,8 @@ export function MemberDashboard({
                   onClick={() => setTab(item.id)}
                   className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#5B3E6D] text-[#FAF8FC]'
-                      : 'text-[#3B2F47] hover:bg-[#E1D7EA]/60'
+                      ? 'bg-[var(--color-primary)] text-[var(--color-primary-ink)] font-semibold'
+                      : 'text-[var(--color-ink)] hover:bg-[var(--color-lilac)]/70'
                   }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
@@ -189,8 +190,12 @@ export function MemberDashboard({
                   </span>
                   {item.count !== undefined && item.count > 0 && (
                     <span
-                      className={`text-xs font-mono tabular-nums ${
-                        active ? 'text-[#EFE9F4]' : 'text-[#5B3E6D]'
+                      className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold tabular-nums ${
+                        item.id === 'notifications'
+                          ? 'bg-[var(--color-lemon)] text-[var(--color-ink)]'
+                          : active
+                            ? 'bg-white/60 text-[var(--color-ink)]'
+                            : 'bg-[var(--color-lilac)] text-[var(--color-ink)]'
                       }`}
                     >
                       {item.count}
@@ -201,18 +206,18 @@ export function MemberDashboard({
             })}
           </nav>
 
-          <div className="pt-4 border-t border-[#E1D7EA] flex flex-col gap-2">
+          <div className="pt-4 border-t border-[var(--color-border-main)]/60 flex flex-col gap-2">
             <button
               type="button"
               onClick={onNavigateCatalog}
-              className="w-full py-2 px-3 rounded-lg border border-[#CFC2DC] bg-white hover:bg-[#EFE9F4] text-xs font-semibold text-[#1F1726] transition-colors cursor-pointer"
+              className="w-full py-2 px-3 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/40 hover:bg-[var(--color-blueberry)]/65 text-xs font-semibold text-[var(--color-ink)] transition-colors cursor-pointer"
             >
               Jelajahi Katalog Buku
             </button>
             <button
               type="button"
               onClick={onLogout}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-medium text-[#8F1D1D] hover:bg-[#FDF2F2] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[#8F1D1D] hover:bg-[#FDF2F2] transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Keluar Akun
@@ -226,7 +231,7 @@ export function MemberDashboard({
             <div
               className={`rounded-xl border p-3.5 text-sm flex items-center gap-2 ${
                 actionMessage.type === 'ok'
-                  ? 'bg-[#EEF6F0] border-[#2C5E3B]/25 text-[#2C5E3B]'
+                  ? 'bg-[#EEF6F0] border-[#215E38]/25 text-[#215E38]'
                   : 'bg-[#FDF2F2] border-[#A62828]/25 text-[#8F1D1D]'
               }`}
             >
@@ -242,80 +247,82 @@ export function MemberDashboard({
           {tab === 'overview' && (
             <div className="space-y-8">
               <div>
-                <p className="text-xs font-medium text-[#5B3E6D] mb-1">Dashboard Anggota</p>
-                <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1F1726]">
+                <p className="text-xs font-semibold text-[var(--color-primary-text)] mb-1">
+                  Dashboard Anggota
+                </p>
+                <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--color-ink)]">
                   Selamat Datang Kembali, {user.fullName}
                 </h1>
-                <p className="text-sm text-[#61536E] mt-1">
+                <p className="text-sm text-[var(--color-ink-muted)] mt-1">
                   Pantau peminjaman aktif, batas waktu pengembalian, dan temukan bacaan baru sesuai minat Anda.
                 </p>
               </div>
 
               {/* KPI Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Sedang Berlangsung</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#5B3E6D] tabular-nums">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Sedang Berlangsung</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-primary-text)] tabular-nums">
                     {activeLoans.length} / {settings.maxBooksPerMember}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Terlambat</p>
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Terlambat</p>
                   <p
                     className={`mt-1 font-editorial text-2xl font-semibold tabular-nums ${
-                      overdueCount > 0 ? 'text-[#A62828]' : 'text-[#2C5E3B]'
+                      overdueCount > 0 ? 'text-[#A62828]' : 'text-[#215E38]'
                     }`}
                   >
                     {overdueCount}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Reservasi Aktif</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#1F1726] tabular-nums">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Reservasi Aktif</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-ink)] tabular-nums">
                     {activeReservations.length}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E1D7EA] bg-white p-4">
-                  <p className="text-xs text-[#61536E]">Daftar Favorit</p>
-                  <p className="mt-1 font-editorial text-2xl font-semibold text-[#1F1726] tabular-nums">
+                <div className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted)]">Daftar Favorit</p>
+                  <p className="mt-1 font-editorial text-2xl font-semibold text-[var(--color-ink)] tabular-nums">
                     {wishlistedBooks.length}
                   </p>
                 </div>
               </div>
 
               {/* Active Loans & Deadlines */}
-              <section className="rounded-2xl border border-[#E1D7EA] bg-white p-6">
+              <section className="rounded-2xl border border-[var(--color-border-main)] bg-white p-6">
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <h2 className="font-editorial text-lg font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
                     Tenggat Waktu & Status Peminjaman
                   </h2>
                   <button
                     type="button"
                     onClick={() => setTab('loans')}
-                    className="text-xs font-semibold text-[#5B3E6D] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
                   >
                     Kelola semua
                   </button>
                 </div>
 
                 {activeLoans.length === 0 ? (
-                  <div className="rounded-xl bg-[#FAF8FC] border border-[#E1D7EA] p-6 text-center">
-                    <p className="text-sm font-medium text-[#1F1726]">
+                  <div className="rounded-xl bg-[var(--color-lilac-soft)]/50 border border-[var(--color-border-soft)] p-6 text-center">
+                    <p className="text-sm font-medium text-[var(--color-ink)]">
                       Belum ada peminjaman yang sedang berlangsung
                     </p>
-                    <p className="text-xs text-[#61536E] mt-1">
+                    <p className="text-xs text-[var(--color-ink-muted)] mt-1">
                       Anda dapat meminjam hingga {settings.maxBooksPerMember} buku sekaligus dari katalog digital.
                     </p>
                     <button
                       type="button"
                       onClick={onNavigateCatalog}
-                      className="mt-3 px-4 py-2 rounded-lg bg-[#5B3E6D] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                      className="mt-3 px-4 py-2 rounded-lg bg-[var(--color-primary)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                     >
                       Cari Buku di Katalog
                     </button>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#E1D7EA]">
+                  <div className="divide-y divide-[var(--color-border-soft)]">
                     {activeLoans.map((trx) => {
                       const book = bookMap.get(trx.bookId);
                       if (!book) return null;
@@ -336,14 +343,12 @@ export function MemberDashboard({
                               <button
                                 type="button"
                                 onClick={() => onSelectBook(book.id)}
-                                className="font-semibold text-sm text-[#1F1726] hover:text-[#5B3E6D] text-left line-clamp-1 cursor-pointer"
+                                className="font-semibold text-sm text-[var(--color-ink)] hover:text-[var(--color-primary-text)] text-left line-clamp-1 cursor-pointer"
                               >
                                 {book.title}
                               </button>
-                              <div className="flex flex-wrap items-center gap-2 text-xs text-[#61536E] mt-1 tabular-nums">
-                                <span className={`font-semibold ${st.toneClass}`}>
-                                  {st.label}
-                                </span>
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-ink-muted)] mt-1 tabular-nums">
+                                <span className={`font-semibold ${st.toneClass}`}>{st.label}</span>
                                 {trx.dueDate && (
                                   <>
                                     <span aria-hidden="true">·</span>
@@ -367,7 +372,7 @@ export function MemberDashboard({
                                 <button
                                   type="button"
                                   onClick={() => handleExtend(trx.id)}
-                                  className="px-3 py-1.5 rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] hover:bg-[#EFE9F4] text-xs font-medium text-[#5B3E6D] transition-colors whitespace-nowrap cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 hover:bg-[var(--color-blueberry)]/55 text-xs font-semibold text-[var(--color-ink)] transition-colors whitespace-nowrap cursor-pointer"
                                 >
                                   Perpanjang (+{settings.extensionDays}h)
                                 </button>
@@ -375,7 +380,7 @@ export function MemberDashboard({
                             <button
                               type="button"
                               onClick={() => onSelectBook(book.id)}
-                              className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#61536E] hover:text-[#1F1726] whitespace-nowrap cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] whitespace-nowrap cursor-pointer"
                             >
                               Detail
                             </button>
@@ -389,15 +394,15 @@ export function MemberDashboard({
 
               {/* Recommendations + Latest Notifications Split */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <section className="lg:col-span-7 rounded-2xl border border-[#E1D7EA] bg-white p-6">
+                <section className="lg:col-span-7 rounded-2xl border border-[var(--color-border-main)] bg-white p-6">
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <h2 className="font-editorial text-lg font-semibold text-[#1F1726]">
+                    <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
                       Rekomendasi Bacaan Untuk Anda
                     </h2>
                     <button
                       type="button"
                       onClick={onNavigateCatalog}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B3E6D] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
                     >
                       Katalog <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -408,7 +413,7 @@ export function MemberDashboard({
                         key={bk.id}
                         type="button"
                         onClick={() => onSelectBook(bk.id)}
-                        className="group flex items-start gap-3 p-3 rounded-xl border border-[#E1D7EA] bg-[#FAF8FC] hover:bg-[#EFE9F4]/60 text-left transition-colors cursor-pointer"
+                        className="group flex items-start gap-3 p-3 rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)]/55 hover:bg-[var(--color-lilac)]/55 text-left transition-colors cursor-pointer"
                       >
                         <BookCover
                           book={bk}
@@ -416,48 +421,59 @@ export function MemberDashboard({
                           className="w-14 h-20 rounded-md shrink-0"
                         />
                         <div className="min-w-0">
-                          <p className="text-[11px] text-[#5B3E6D] font-medium truncate">
+                          <p className="text-[11px] text-[var(--color-primary-text)] font-semibold truncate">
                             {bk.category}
                           </p>
-                          <p className="text-xs font-semibold text-[#1F1726] group-hover:text-[#5B3E6D] line-clamp-2 mt-0.5">
+                          <p className="text-xs font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-primary-text)] line-clamp-2 mt-0.5">
                             {bk.title}
                           </p>
-                          <p className="text-[11px] text-[#61536E] mt-1 truncate">{bk.author}</p>
+                          <p className="text-[11px] text-[var(--color-ink-muted)] mt-1 truncate">
+                            {bk.author}
+                          </p>
                         </div>
                       </button>
                     ))}
                   </div>
                 </section>
 
-                <section className="lg:col-span-5 rounded-2xl border border-[#E1D7EA] bg-white p-6">
+                <section className="lg:col-span-5 rounded-2xl border border-[var(--color-border-main)] bg-white p-6">
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <h2 className="font-editorial text-lg font-semibold text-[#1F1726]">
+                    <h2 className="font-editorial text-lg font-semibold text-[var(--color-ink)]">
                       Notifikasi Terbaru
                     </h2>
                     <button
                       type="button"
                       onClick={() => setTab('notifications')}
-                      className="text-xs font-semibold text-[#5B3E6D] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
                     >
                       Lihat semua
                     </button>
                   </div>
-                  <div className="divide-y divide-[#E1D7EA]">
+                  <div className="divide-y divide-[var(--color-border-soft)]">
                     {notifications.slice(0, 4).map((n) => (
                       <div key={n.id} className="py-3 first:pt-0 last:pb-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-semibold text-[#1F1726] truncate">
-                            {n.title}
-                          </p>
-                          <span className="text-[11px] text-[#61536E] shrink-0 tabular-nums">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            {!n.isRead && (
+                              <span className="px-1.5 py-0.5 rounded bg-[var(--color-lemon)] text-[10px] font-semibold text-[var(--color-ink)] shrink-0">
+                                Baru
+                              </span>
+                            )}
+                            <p className="text-xs font-semibold text-[var(--color-ink)] truncate">
+                              {n.title}
+                            </p>
+                          </div>
+                          <span className="text-[11px] text-[var(--color-ink-muted)] shrink-0 tabular-nums">
                             {formatRelativeTimeId(n.createdAt)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#61536E] mt-1 line-clamp-2">{n.message}</p>
+                        <p className="text-xs text-[var(--color-ink-muted)] mt-1 line-clamp-2">
+                          {n.message}
+                        </p>
                       </div>
                     ))}
                     {notifications.length === 0 && (
-                      <p className="text-xs text-[#61536E] py-6 text-center">
+                      <p className="text-xs text-[var(--color-ink-muted)] py-6 text-center">
                         Belum ada notifikasi.
                       </p>
                     )}
@@ -471,15 +487,15 @@ export function MemberDashboard({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Peminjaman, Riwayat & Reservasi
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Pantau seluruh transaksi peminjaman dan daftar antrean buku Anda.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 p-1 rounded-lg bg-[#EFE9F4]">
+                <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--color-lilac-soft)] border border-[var(--color-border-main)]/50">
                   {(
                     [
                       { id: 'active', label: `Berlangsung (${activeLoans.length})` },
@@ -493,8 +509,8 @@ export function MemberDashboard({
                       onClick={() => setLoanFilter(item.id)}
                       className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                         loanFilter === item.id
-                          ? 'bg-white text-[#1F1726] shadow-xs'
-                          : 'text-[#61536E] hover:text-[#1F1726]'
+                          ? 'bg-[var(--color-primary)] text-[var(--color-primary-ink)] font-semibold shadow-xs'
+                          : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                       }`}
                     >
                       {item.label}
@@ -504,15 +520,15 @@ export function MemberDashboard({
               </div>
 
               {loanFilter !== 'reservations' ? (
-                <div className="rounded-2xl border border-[#E1D7EA] bg-white overflow-hidden">
+                <div className="rounded-2xl border border-[var(--color-border-main)] bg-white overflow-hidden">
                   {(loanFilter === 'active' ? activeLoans : historyLoans).length === 0 ? (
-                    <div className="p-10 text-center text-sm text-[#61536E]">
+                    <div className="p-10 text-center text-sm text-[var(--color-ink-muted)]">
                       Tidak ada data transaksi pada kategori ini.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-sm">
-                        <thead className="bg-[#EFE9F4]/55 border-b border-[#E1D7EA] text-xs text-[#61536E]">
+                        <thead className="bg-[var(--color-lilac)]/40 border-b border-[var(--color-border-main)] text-xs text-[var(--color-ink)]">
                           <tr>
                             <th className="py-3 px-4 font-semibold">Judul Buku</th>
                             <th className="py-3 px-4 font-semibold">Tgl Pengajuan</th>
@@ -522,17 +538,17 @@ export function MemberDashboard({
                             <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E1D7EA] tabular-nums">
+                        <tbody className="divide-y divide-[var(--color-border-soft)] tabular-nums">
                           {(loanFilter === 'active' ? activeLoans : historyLoans).map((trx) => {
                             const book = bookMap.get(trx.bookId);
                             const st = getTransactionLabel(trx.status);
                             return (
-                              <tr key={trx.id} className="hover:bg-[#FAF8FC]">
+                              <tr key={trx.id} className="hover:bg-[var(--color-page)]">
                                 <td className="py-3.5 px-4">
                                   <button
                                     type="button"
                                     onClick={() => book && onSelectBook(book.id)}
-                                    className="font-medium text-[#1F1726] hover:text-[#5B3E6D] text-left cursor-pointer"
+                                    className="font-medium text-[var(--color-ink)] hover:text-[var(--color-primary-text)] text-left cursor-pointer"
                                   >
                                     {book?.title || trx.bookId}
                                   </button>
@@ -542,13 +558,13 @@ export function MemberDashboard({
                                     </p>
                                   )}
                                 </td>
-                                <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                                <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                   {formatDateId(trx.requestDate)}
                                 </td>
-                                <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                                <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                   {formatDateId(trx.borrowDate)}
                                 </td>
-                                <td className="py-3.5 px-4 text-xs text-[#61536E] whitespace-nowrap">
+                                <td className="py-3.5 px-4 text-xs text-[var(--color-ink-muted)] whitespace-nowrap">
                                   {trx.returnDate
                                     ? `Kembali ${formatDateId(trx.returnDate)}`
                                     : formatDateId(trx.dueDate)}
@@ -565,7 +581,7 @@ export function MemberDashboard({
                                     <button
                                       type="button"
                                       onClick={() => handleExtend(trx.id)}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#CFC2DC] text-xs font-medium text-[#5B3E6D] hover:bg-[#EFE9F4] cursor-pointer"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/30 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-blueberry)]/55 cursor-pointer"
                                     >
                                       <CalendarClock className="w-3.5 h-3.5" />
                                       Perpanjang
@@ -574,7 +590,7 @@ export function MemberDashboard({
                                     <button
                                       type="button"
                                       onClick={() => book && onSelectBook(book.id)}
-                                      className="text-xs font-medium text-[#61536E] hover:text-[#1F1726] cursor-pointer"
+                                      className="text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
                                     >
                                       Detail
                                     </button>
@@ -589,9 +605,9 @@ export function MemberDashboard({
                   )}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-[#E1D7EA] bg-white divide-y divide-[#E1D7EA]">
+                <div className="rounded-2xl border border-[var(--color-border-main)] bg-white divide-y divide-[var(--color-border-soft)]">
                   {reservations.length === 0 ? (
-                    <div className="p-10 text-center text-sm text-[#61536E]">
+                    <div className="p-10 text-center text-sm text-[var(--color-ink-muted)]">
                       Anda belum memiliki reservasi buku.
                     </div>
                   ) : (
@@ -615,14 +631,12 @@ export function MemberDashboard({
                               <button
                                 type="button"
                                 onClick={() => book && onSelectBook(book.id)}
-                                className="font-semibold text-sm text-[#1F1726] hover:text-[#5B3E6D] cursor-pointer"
+                                className="font-semibold text-sm text-[var(--color-ink)] hover:text-[var(--color-primary-text)] cursor-pointer"
                               >
                                 {book?.title || res.bookId}
                               </button>
-                              <p className="text-xs text-[#61536E] mt-1 tabular-nums">
-                                <span className={`font-semibold ${st.toneClass}`}>
-                                  {st.label}
-                                </span>{' '}
+                              <p className="text-xs text-[var(--color-ink-muted)] mt-1 tabular-nums">
+                                <span className={`font-semibold ${st.toneClass}`}>{st.label}</span>{' '}
                                 · Dibuat {formatDateId(res.createdAt)}
                               </p>
                             </div>
@@ -633,7 +647,7 @@ export function MemberDashboard({
                                 <button
                                   type="button"
                                   onClick={() => onBorrowBook(book.id)}
-                                  className="px-3.5 py-2 rounded-lg bg-[#5B3E6D] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                                  className="px-3.5 py-2 rounded-lg bg-[var(--color-primary)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                                 >
                                   Ajukan Pinjam
                                 </button>
@@ -641,7 +655,7 @@ export function MemberDashboard({
                               <button
                                 type="button"
                                 onClick={() => onCancelReservation(res.id)}
-                                className="px-3 py-2 rounded-lg border border-[#CFC2DC] text-xs font-medium text-[#61536E] hover:text-[#8F1D1D] cursor-pointer"
+                                className="px-3 py-2 rounded-lg border border-[var(--color-border-main)] text-xs font-medium text-[var(--color-ink-muted)] hover:text-[#8F1D1D] cursor-pointer"
                               >
                                 Batalkan
                               </button>
@@ -659,25 +673,27 @@ export function MemberDashboard({
           {tab === 'wishlist' && (
             <div className="space-y-6">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                   Daftar Buku Favorit (Wishlist)
                 </h2>
-                <p className="text-sm text-[#61536E]">
+                <p className="text-sm text-[var(--color-ink-muted)]">
                   Koleksi buku yang Anda simpan untuk dibaca atau dipinjam di lain waktu.
                 </p>
               </div>
 
               {wishlistedBooks.length === 0 ? (
-                <div className="rounded-2xl border border-[#E1D7EA] bg-white p-10 text-center">
-                  <Heart className="w-8 h-8 text-[#9B7BB5] mx-auto mb-3" />
-                  <p className="text-sm font-medium text-[#1F1726]">Daftar favorit masih kosong</p>
-                  <p className="text-xs text-[#61536E] mt-1">
+                <div className="rounded-2xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)]/50 p-10 text-center">
+                  <Heart className="w-8 h-8 text-[var(--color-primary-text)] mx-auto mb-3" />
+                  <p className="text-sm font-medium text-[var(--color-ink)]">
+                    Daftar favorit masih kosong
+                  </p>
+                  <p className="text-xs text-[var(--color-ink-muted)] mt-1">
                     Klik ikon hati pada buku di katalog untuk menyimpannya di sini.
                   </p>
                   <button
                     type="button"
                     onClick={onNavigateCatalog}
-                    className="mt-4 px-4 py-2 rounded-lg bg-[#5B3E6D] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                    className="mt-4 px-4 py-2 rounded-lg bg-[var(--color-primary)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                   >
                     Jelajahi Katalog
                   </button>
@@ -687,7 +703,7 @@ export function MemberDashboard({
                   {wishlistedBooks.map((book) => (
                     <div
                       key={book.id}
-                      className="rounded-xl border border-[#E1D7EA] bg-white p-4 flex flex-col justify-between gap-4"
+                      className="rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)]/60 p-4 flex flex-col justify-between gap-4"
                     >
                       <div className="flex gap-3.5">
                         <BookCover
@@ -696,29 +712,31 @@ export function MemberDashboard({
                           className="w-20 h-28 rounded-md shrink-0"
                         />
                         <div className="min-w-0">
-                          <p className="text-[11px] text-[#5B3E6D] font-medium truncate">
+                          <p className="text-[11px] text-[var(--color-primary-text)] font-semibold truncate">
                             {book.category}
                           </p>
                           <button
                             type="button"
                             onClick={() => onSelectBook(book.id)}
-                            className="font-semibold text-sm text-[#1F1726] hover:text-[#5B3E6D] text-left line-clamp-2 mt-0.5 cursor-pointer"
+                            className="font-semibold text-sm text-[var(--color-ink)] hover:text-[var(--color-primary-text)] text-left line-clamp-2 mt-0.5 cursor-pointer"
                           >
                             {book.title}
                           </button>
-                          <p className="text-xs text-[#61536E] mt-1 truncate">{book.author}</p>
-                          <p className="text-xs mt-2 font-medium text-[#2C5E3B] tabular-nums">
+                          <p className="text-xs text-[var(--color-ink-muted)] mt-1 truncate">
+                            {book.author}
+                          </p>
+                          <p className="text-xs mt-2 font-medium text-[#215E38] tabular-nums">
                             {book.availableCopies > 0
                               ? `Tersedia (${book.availableCopies})`
                               : 'Sedang dipinjam'}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 pt-3 border-t border-[#EFE9F4]">
+                      <div className="flex items-center gap-2 pt-3 border-t border-[var(--color-border-soft)]">
                         <button
                           type="button"
                           onClick={() => onSelectBook(book.id)}
-                          className="flex-1 py-2 px-3 rounded-lg bg-[#5B3E6D] text-xs font-semibold text-[#FAF8FC] cursor-pointer"
+                          className="flex-1 py-2 px-3 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] cursor-pointer"
                         >
                           Lihat & Pinjam
                         </button>
@@ -726,7 +744,7 @@ export function MemberDashboard({
                           type="button"
                           onClick={() => onToggleWishlist(book.id)}
                           aria-label="Hapus dari favorit"
-                          className="p-2 rounded-lg border border-[#E1D7EA] text-[#61536E] hover:text-[#8F1D1D] cursor-pointer"
+                          className="p-2 rounded-lg border border-[var(--color-border-main)] bg-white text-[var(--color-ink-muted)] hover:text-[#8F1D1D] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -742,10 +760,10 @@ export function MemberDashboard({
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-editorial text-2xl font-semibold text-[#1F1726]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[var(--color-ink)]">
                     Notifikasi Layanan
                   </h2>
-                  <p className="text-sm text-[#61536E]">
+                  <p className="text-sm text-[var(--color-ink-muted)]">
                     Pembaruan otomatis persetujuan, pengingat pengembalian, dan reservasi.
                   </p>
                 </div>
@@ -753,32 +771,39 @@ export function MemberDashboard({
                   <button
                     type="button"
                     onClick={() => onMarkNotificationsRead()}
-                    className="px-4 py-2 rounded-lg border border-[#CFC2DC] bg-white hover:bg-[#EFE9F4] text-xs font-semibold text-[#5B3E6D] cursor-pointer"
+                    className="px-4 py-2 rounded-lg border border-[var(--color-border-main)] bg-[var(--color-blueberry)]/35 hover:bg-[var(--color-blueberry)]/60 text-xs font-semibold text-[var(--color-ink)] cursor-pointer"
                   >
                     Tandai Semua Dibaca
                   </button>
                 )}
               </div>
 
-              <div className="rounded-2xl border border-[#E1D7EA] bg-white divide-y divide-[#E1D7EA]">
+              <div className="rounded-2xl border border-[var(--color-border-main)] bg-white divide-y divide-[var(--color-border-soft)]">
                 {notifications.length === 0 ? (
-                  <p className="p-10 text-center text-sm text-[#61536E]">
+                  <p className="p-10 text-center text-sm text-[var(--color-ink-muted)]">
                     Belum ada notifikasi.
                   </p>
                 ) : (
                   notifications.map((n) => (
                     <div
                       key={n.id}
-                      className={`p-5 ${n.isRead ? 'bg-white' : 'bg-[#EFE9F4]/45'}`}
+                      className={`p-5 ${n.isRead ? 'bg-white' : 'bg-[var(--color-lilac)]/30'}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#1F1726]">{n.title}</p>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#61536E] tabular-nums">
+                        <div className="flex items-center gap-2">
+                          {!n.isRead && (
+                            <span className="px-1.5 py-0.5 rounded bg-[var(--color-lemon)] text-[10px] font-semibold text-[var(--color-ink)]">
+                              Baru
+                            </span>
+                          )}
+                          <p className="text-sm font-semibold text-[var(--color-ink)]">{n.title}</p>
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)] tabular-nums">
                           <Clock className="w-3.5 h-3.5" />
                           {formatRelativeTimeId(n.createdAt)}
                         </span>
                       </div>
-                      <p className="text-sm text-[#61536E] mt-1">{n.message}</p>
+                      <p className="text-sm text-[var(--color-ink-muted)] mt-1">{n.message}</p>
                       <div className="mt-2.5 flex items-center gap-4">
                         {n.relatedBookId && (
                           <button
@@ -787,7 +812,7 @@ export function MemberDashboard({
                               onMarkNotificationsRead(n.id);
                               onSelectBook(n.relatedBookId!);
                             }}
-                            className="text-xs font-semibold text-[#5B3E6D] hover:underline cursor-pointer"
+                            className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
                           >
                             Buka Halaman Buku
                           </button>
@@ -796,7 +821,7 @@ export function MemberDashboard({
                           <button
                             type="button"
                             onClick={() => onMarkNotificationsRead(n.id)}
-                            className="text-xs text-[#61536E] hover:text-[#1F1726] cursor-pointer"
+                            className="text-xs text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
                           >
                             Tandai dibaca
                           </button>
@@ -809,9 +834,7 @@ export function MemberDashboard({
             </div>
           )}
 
-          {tab === 'profile' && (
-            <ProfileSettingsForm user={user} onUpdated={onProfileUpdated} />
-          )}
+          {tab === 'profile' && <ProfileSettingsForm user={user} onUpdated={onProfileUpdated} />}
         </main>
       </div>
     </div>

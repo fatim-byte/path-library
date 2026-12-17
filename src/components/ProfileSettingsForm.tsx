@@ -69,13 +69,13 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
   };
 
   return (
-    <div className="max-w-2xl rounded-xl border border-[#E1D7EA] bg-white p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[#E1D7EA]">
+    <div className="max-w-2xl rounded-xl border border-[var(--color-border-main)] bg-[var(--color-lilac-soft)]/55 p-6 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[var(--color-border-main)]/50">
         <div>
-          <h3 className="font-editorial text-xl font-semibold text-[#1F1726]">
+          <h3 className="font-editorial text-xl font-semibold text-[var(--color-ink)]">
             Pengaturan Akun & Profil
           </h3>
-          <p className="text-xs text-[#61536E] mt-1 font-mono tabular-nums">
+          <p className="text-xs text-[var(--color-ink-muted)] mt-1 font-mono tabular-nums">
             ID Anggota: {user.memberCode} · Terdaftar {formatDateId(user.registrationDate)} · Status: {user.membershipStatus}
           </p>
         </div>
@@ -85,7 +85,7 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
         <div
           className={`mb-5 flex items-center gap-2 rounded-lg p-3 text-sm border ${
             message.type === 'ok'
-              ? 'bg-[#EEF6F0] border-[#2C5E3B]/25 text-[#2C5E3B]'
+              ? 'bg-[#EEF6F0] border-[#215E38]/25 text-[#215E38]'
               : 'bg-[#FDF2F2] border-[#A62828]/25 text-[#8F1D1D]'
           }`}
         >
@@ -101,7 +101,7 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+            <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               Nama Lengkap
             </label>
             <input
@@ -109,11 +109,11 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+            <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               Nomor Telepon
             </label>
             <input
@@ -121,14 +121,14 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+            <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               Alamat Email
             </label>
             <input
@@ -136,11 +136,11 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1F1726] mb-1.5">
+            <label className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">
               Kata Sandi Baru (opsional)
             </label>
             <input
@@ -148,13 +148,13 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Kosongkan jika tidak diubah"
-              className="w-full rounded-lg border border-[#CFC2DC] bg-[#FAF8FC] px-3.5 py-2 text-sm text-[#1F1726] focus:border-[#5B3E6D] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--color-border-main)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#1F1726] mb-2">
+          <label className="block text-sm font-medium text-[var(--color-ink)] mb-2">
             Kategori Minat Bacaan
           </label>
           <div className="flex flex-wrap gap-2">
@@ -167,8 +167,8 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
                   onClick={() => toggleCat(cat)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#5B3E6D] bg-[#5B3E6D] text-[#FAF8FC]'
-                      : 'border-[#E1D7EA] bg-[#EFE9F4]/50 text-[#61536E] hover:text-[#1F1726]'
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-primary-ink)] font-semibold'
+                      : 'border-[var(--color-border-main)] bg-white text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                   }`}
                 >
                   {cat}
@@ -182,7 +182,7 @@ export function ProfileSettingsForm({ user, onUpdated }: ProfileSettingsFormProp
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] disabled:opacity-60 text-[#FAF8FC] text-sm font-semibold transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-60 text-[var(--color-primary-ink)] text-sm font-semibold transition-colors cursor-pointer"
           >
             {saving ? 'Menyimpan...' : 'Simpan Pengaturan Profil'}
           </button>

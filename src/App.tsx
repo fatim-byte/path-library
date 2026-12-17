@@ -118,10 +118,10 @@ export default function App() {
 
   if (loading || !data) {
     return (
-      <div className="min-h-screen bg-[#FAF8FC] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[var(--color-page)] flex items-center justify-center p-6">
         <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#5B3E6D] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-editorial text-lg text-[#1F1726]">Memuat Path Library...</p>
+          <div className="w-8 h-8 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="font-editorial text-lg text-[var(--color-ink)]">Memuat Path Library...</p>
         </div>
       </div>
     );
@@ -133,9 +133,9 @@ export default function App() {
   const selectedBook = selectedBookId ? books.find((b) => b.id === selectedBookId) : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8FC] text-[#1F1726]">
-      {/* 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#FAF8FC]/95 backdrop-blur-sm border-b border-[#E1D7EA]">
+    <div className="min-h-screen flex flex-col bg-[var(--color-page)] text-[var(--color-ink)]">
+      {/* 3-Zone Top Bar Contract — Blueberry Milk Navbar */}
+      <header className="sticky top-0 z-40 bg-[var(--color-blueberry)]/95 backdrop-blur-sm border-b border-[var(--color-border-main)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
@@ -144,21 +144,23 @@ export default function App() {
               setView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-editorial text-xl font-bold tracking-tight text-[#5B3E6D] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-editorial text-xl font-bold tracking-tight text-[var(--color-ink)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Path Library
           </button>
 
-          {/* Zone 2: 4 concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#61536E]">
+          {/* Zone 2: Concise single-line nav links */}
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--color-ink)]/85">
             <button
               type="button"
               onClick={() => {
                 setView('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#5B3E6D] cursor-pointer ${
-                view === 'home' ? 'text-[#5B3E6D] font-semibold underline underline-offset-8' : ''
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[var(--color-ink)] cursor-pointer ${
+                view === 'home'
+                  ? 'text-[var(--color-ink)] font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-8'
+                  : ''
               }`}
             >
               Beranda
@@ -169,9 +171,9 @@ export default function App() {
                 setView('catalog');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#5B3E6D] cursor-pointer ${
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[var(--color-ink)] cursor-pointer ${
                 view === 'catalog' || view === 'detail'
-                  ? 'text-[#5B3E6D] font-semibold underline underline-offset-8'
+                  ? 'text-[var(--color-ink)] font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-8'
                   : ''
               }`}
             >
@@ -181,9 +183,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setView('dashboard')}
-                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#5B3E6D] cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[var(--color-ink)] cursor-pointer ${
                   view === 'dashboard'
-                    ? 'text-[#5B3E6D] font-semibold underline underline-offset-8'
+                    ? 'text-[var(--color-ink)] font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-8'
                     : ''
                 }`}
               >
@@ -195,7 +197,7 @@ export default function App() {
               onClick={() => {
                 if (view !== 'home') setView('home');
               }}
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#5B3E6D]"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[var(--color-ink)]"
             >
               Ketentuan Pinjam
             </a>
@@ -209,11 +211,11 @@ export default function App() {
                   type="button"
                   onClick={() => setIsNotifOpen(true)}
                   aria-label="Buka notifikasi"
-                  className="relative p-2 rounded-lg border border-[#E1D7EA] bg-white hover:bg-[#EFE9F4] text-[#1F1726] transition-colors cursor-pointer"
+                  className="relative p-2 rounded-lg border border-[var(--color-ink)]/20 bg-[var(--color-page)] hover:bg-[var(--color-lilac-soft)] text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#5B3E6D] text-[#FAF8FC] text-[10px] font-mono font-semibold flex items-center justify-center tabular-nums">
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--color-lemon)] text-[var(--color-ink)] border border-[var(--color-ink)]/25 text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
                       {unreadCount}
                     </span>
                   )}
@@ -221,7 +223,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setView('dashboard')}
-                  className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{user.fullName.split(' ')[0]}</span>
                 </button>
@@ -230,7 +232,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsAuthOpen(true)}
-                className="px-4 py-2 rounded-lg bg-[#5B3E6D] hover:bg-[#482F58] text-xs font-semibold text-[#FAF8FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-xs font-semibold text-[var(--color-primary-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Masuk / Daftar
               </button>
@@ -240,7 +242,7 @@ export default function App() {
               type="button"
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-label="Menu navigasi"
-              className="md:hidden p-2 rounded-lg border border-[#E1D7EA] text-[#1F1726]"
+              className="md:hidden p-2 rounded-lg border border-[var(--color-ink)]/25 bg-[var(--color-page)] text-[var(--color-ink)]"
             >
               {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -249,14 +251,14 @@ export default function App() {
 
         {/* Mobile Nav Drawer */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E1D7EA] bg-[#FAF8FC] px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-[var(--color-border-main)] bg-[var(--color-page)] px-4 py-3 space-y-1">
             <button
               type="button"
               onClick={() => {
                 setView('home');
                 setIsMobileMenuOpen(false);
               }}
-              className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[#1F1726] hover:bg-[#EFE9F4]"
+              className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-lilac-soft)]"
             >
               Beranda
             </button>
@@ -266,7 +268,7 @@ export default function App() {
                 setView('catalog');
                 setIsMobileMenuOpen(false);
               }}
-              className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[#1F1726] hover:bg-[#EFE9F4]"
+              className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-lilac-soft)]"
             >
               Katalog Buku
             </button>
@@ -277,7 +279,7 @@ export default function App() {
                   setView('dashboard');
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#5B3E6D] hover:bg-[#EFE9F4]"
+                className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[var(--color-primary-text)] hover:bg-[var(--color-lilac-soft)]"
               >
                 {user.role === 'admin' ? 'Konsol Admin' : 'Dashboard Anggota'}
               </button>
@@ -288,7 +290,7 @@ export default function App() {
                   setIsAuthOpen(true);
                   setIsMobileMenuOpen(false);
                 }}
-                className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#5B3E6D] hover:bg-[#EFE9F4]"
+                className="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-[var(--color-primary-text)] hover:bg-[var(--color-lilac-soft)]"
               >
                 Masuk / Daftar
               </button>
@@ -378,18 +380,20 @@ export default function App() {
       {/* Footer & Borrowing Policy Summary */}
       <footer
         id="tentang-layanan"
-        className="border-t border-[#E1D7EA] bg-[#EFE9F4]/65 text-[#3B2F47]"
+        className="border-t border-[var(--color-border-main)] bg-[var(--color-lilac-soft)] text-[var(--color-ink)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div>
-            <p className="font-editorial text-lg font-bold text-[#5B3E6D]">Path Library</p>
-            <p className="mt-2 text-xs text-[#61536E] leading-relaxed max-w-sm">
+            <p className="font-editorial text-lg font-bold text-[var(--color-ink)]">Path Library</p>
+            <p className="mt-2 text-xs text-[var(--color-ink-muted)] leading-relaxed max-w-sm">
               Sistem manajemen perpustakaan digital terpadu untuk sirkulasi buku, katalog bibliografi, reservasi antrean, serta pelaporan aktivitas anggota.
             </p>
           </div>
           <div>
-            <p className="font-semibold text-xs text-[#1F1726] mb-2">Ketentuan Peminjaman Aktif</p>
-            <ul className="space-y-1 text-xs text-[#61536E] tabular-nums">
+            <p className="font-semibold text-xs text-[var(--color-ink)] mb-2">
+              Ketentuan Peminjaman Aktif
+            </p>
+            <ul className="space-y-1 text-xs text-[var(--color-ink-muted)] tabular-nums">
               <li>Maksimal pinjam: {settings.maxBooksPerMember} buku per anggota</li>
               <li>Durasi standar: {settings.loanDurationDays} hari kalender</li>
               <li>
@@ -404,7 +408,7 @@ export default function App() {
             </ul>
           </div>
           <div>
-            <p className="font-semibold text-xs text-[#1F1726] mb-2">Navigasi Layanan</p>
+            <p className="font-semibold text-xs text-[var(--color-ink)] mb-2">Navigasi Layanan</p>
             <div className="flex flex-col items-start gap-1.5 text-xs">
               <button
                 type="button"
@@ -412,21 +416,21 @@ export default function App() {
                   setView('catalog');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-[#5B3E6D] cursor-pointer"
+                className="text-[var(--color-ink-muted)] hover:text-[var(--color-primary-text)] cursor-pointer"
               >
                 Jelajahi Katalog Digital
               </button>
               <button
                 type="button"
                 onClick={() => (user ? setView('dashboard') : setIsAuthOpen(true))}
-                className="hover:text-[#5B3E6D] cursor-pointer"
+                className="text-[var(--color-ink-muted)] hover:text-[var(--color-primary-text)] cursor-pointer"
               >
                 {user ? 'Buka Dashboard Saya' : 'Masuk atau Registrasi Akun'}
               </button>
             </div>
           </div>
         </div>
-        <div className="border-t border-[#E1D7EA] py-4 px-4 text-center text-xs text-[#61536E]">
+        <div className="border-t border-[var(--color-border-main)]/50 py-4 px-4 text-center text-xs text-[var(--color-ink-muted)]">
           © {new Date().getFullYear()} Path Library. Hak cipta dilindungi.
         </div>
       </footer>
@@ -454,11 +458,11 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[#E1D7EA] bg-[#1F1726] text-[#FAF8FC] px-4 py-3 shadow-lg flex items-center gap-2.5 text-xs font-medium">
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[var(--color-border-main)] bg-[var(--color-ink)] text-[var(--color-page)] px-4 py-3 shadow-lg flex items-center gap-2.5 text-xs font-medium">
           {toast.type === 'ok' ? (
-            <CheckCircle2 className="w-4 h-4 text-[#9B7BB5] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-lemon)] shrink-0" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-[#C7B0DC] shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[var(--color-primary)] shrink-0" />
           )}
           <span>{toast.text}</span>
         </div>
